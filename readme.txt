@@ -4,7 +4,7 @@ Tags: football, soccer, live score, livescore, standings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Rotascore Live Scores Widget adds free football widgets from [Rotascore](https:/
 * **Live preview**: the block shows the real widget in the editor, so you see what visitors see.
 * **Adapts to your site**: it follows your page's light or dark look, text size, accent color and width, and resizes itself to its content. Light and dark can also be chosen by hand.
 * **Block, shortcode, widget**: a Gutenberg block (with "Standings", "Live Scores" and "Team Matches" variants), a shortcode generator under Settings, and a classic widget for widget areas.
-* Options: language, theme, width, number of rows, team logos on or off, visitor controls on or off.
+* Options: language, theme, width, number of rows, team logos on or off, live matches only, visitor controls on or off.
 * Responsive, lazy-loaded, no layout jump.
 * Free. No account, no API key, no ads added by the plugin, no tracking by the plugin.
 
@@ -45,6 +45,7 @@ The easiest way is **Settings > Rotascore Widgets**: choose a league or team by 
 * `rows`: number of standings rows or team matches per side (default: all).
 * `highlight`: a team id to draw in bold.
 * `logos`: `0` hides team logos.
+* `live`: for `matches`, `1` shows only the matches being played right now (no day buttons; `day` and `date` are ignored).
 * `controls`: `0` hides the language, league and theme menu inside the widget (default `1`).
 * `height`: height reserved before the widget loads, in pixels; the widget then resizes itself to its content.
 * `tz`: optional IANA time zone such as `Europe/Istanbul` (the visitor's own time zone by default).
@@ -89,6 +90,10 @@ Yes. Create the shortcode under Settings > Rotascore Widgets and paste it into t
 
 Yes. The page only contains an empty container; the live data is loaded in the visitor's browser from rotascore.com, so scores stay live on cached pages. The one exception is `day="yesterday"` or `day="tomorrow"`: the date is fixed when the page is generated, so a page that stays in the cache for days can show an outdated day. Purge the cache daily, or keep the default `today`, which follows each visitor. If your caching plugin delays or combines JavaScript, exclude `rotascore-live-scores-widget/assets/loader.js`.
 
+= Can I show only the matches that are being played now? =
+
+Yes. Turn on "Live matches only" in the block sidebar or the shortcode generator (or use `live="1"`). The fixtures widget then lists only the live matches, still grouped by league, hides the day buttons and says "No live matches right now" when nothing is on.
+
 = Will it match my dark theme? =
 
 By default the theme is `auto`: the widget reads the background and text color of the place where you put it and switches between light and dark. If you want a fixed look, choose Light or Dark in the block sidebar or add `theme="dark"` to the shortcode.
@@ -131,6 +136,10 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 
 == Changelog ==
 
+= 1.3.0 =
+* New: "Live matches only" option for the fixtures widget (`live="1"`, block sidebar toggle and shortcode generator): shows only the matches in play, grouped by league.
+* Fix: the fixtures widget now says "No matches on this day" instead of "No matches today" when you look at yesterday, tomorrow or another date.
+
 = 1.2.0 =
 * New: search leagues and teams by name, with logos, in the block sidebar. No more ids to copy.
 * New: the block shows the real widget as a live preview in the editor.
@@ -153,6 +162,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 * First release: shortcode, Gutenberg block, standings, fixtures and team widgets, light and dark themes, 53 languages.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+New "Live matches only" option for the fixtures widget, and a clearer message on days without matches. Existing shortcodes and blocks keep working unchanged.
 
 = 1.2.0 =
 Pick leagues and teams by name, see a live preview in the editor, and use the new shortcode generator under Settings. Existing shortcodes and blocks keep working unchanged.

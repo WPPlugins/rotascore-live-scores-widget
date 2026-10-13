@@ -158,6 +158,7 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 			'rows'      => '',
 			'highlight' => '',
 			'logos'     => '1',
+			'live'      => '0',
 			'day'       => 'today',
 		)
 	);
@@ -214,7 +215,10 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 	if ( ! in_array( $day, rotascore_lsw_days(), true ) ) {
 		$day = 'today';
 	}
-	if ( 'matches' === $type && '' === $date && 'today' !== $day ) {
+	// Live-only is off unless explicitly on (block boolean or shortcode "1"), and only the
+	// fixtures widget has it. It always shows "now", so it never needs a fixed day.
+	$live = ( 'matches' === $type && ( true === $atts['live'] || '1' === (string) $atts['live'] ) ) ? '1' : '0';
+	if ( 'matches' === $type && '' === $date && 'today' !== $day && '0' === $live ) {
 		$date = rotascore_lsw_day_date( $day );
 		// The date is a calendar day of the site, so read it in the site's zone too.
 		if ( '' === $tz && false !== strpos( wp_timezone_string(), '/' ) ) {
@@ -236,7 +240,7 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$highlight = '';
 	}
 
-	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos', 'day' );
+	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos', 'live', 'day' );
 }
 
 /**
@@ -307,6 +311,9 @@ function rotascore_lsw_render( $atts = array() ) {
 	if ( '0' === $clean['logos'] ) {
 		$attributes['data-logos'] = '0';
 	}
+	if ( '1' === $clean['live'] ) {
+		$attributes['data-live'] = '1';
+	}
 	if ( 'full' === $clean['width'] ) {
 		$attributes['style'] = 'max-width:100%';
 	} elseif ( '' !== $clean['width'] ) {
@@ -329,7 +336,7 @@ function rotascore_lsw_render( $atts = array() ) {
 
 /**
  * Shortcode callback:
- * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1" day="today"]
+ * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1" live="0" day="today"]
  * and, for fixtures, leagues="id1,id2" instead of id.
  *
  * @param array|string $atts Shortcode attributes.
@@ -352,6 +359,7 @@ function rotascore_lsw_shortcode( $atts ) {
 				'rows'      => '',
 				'highlight' => '',
 				'logos'     => '1',
+				'live'      => '0',
 				'day'       => 'today',
 			),
 			$atts,

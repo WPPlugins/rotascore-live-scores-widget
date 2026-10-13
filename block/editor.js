@@ -34,6 +34,7 @@
 		rows: fromShortcode( 'number', ( named ) => parseInt( named.rows, 10 ) || 0 ),
 		highlight: fromShortcode( 'string', ( named ) => named.highlight || '' ),
 		logos: fromShortcode( 'boolean', ( named ) => named.logos !== '0' ),
+		live: fromShortcode( 'boolean', ( named ) => named.live === '1' ),
 		controls: fromShortcode( 'boolean', ( named ) => named.controls !== '0' ),
 		day: fromShortcode( 'string', ( named ) => ( [ 'yesterday', 'tomorrow' ].indexOf( named.day ) !== -1 ? named.day : 'today' ) ),
 		tz: fromShortcode( 'string', ( named ) => named.tz || '' ),

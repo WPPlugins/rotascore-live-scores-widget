@@ -11,6 +11,7 @@
  * data-theme (auto|light|dark), data-locale, data-tz, data-controls (0|1),
  * data-rows, data-highlight, data-logos (0|1), data-accent (#hex),
  * data-font (system|inherit), data-title, data-date (YYYY-MM-DD, fixtures),
+ * data-live (1: matches in play only, no day chips),
  * data-height (starting height reserved before the widget reports its own).
  */
 (function () {
@@ -206,6 +207,7 @@
 		put("rows", w.rows);
 		put("highlight", w.highlight);
 		if (w.logos === "0") put("logos", "0");
+		if (w.live === "1" && w.type === "matches") put("live", "1");
 		return ORIGIN + path + (q.length ? "?" + q.join("&") : "");
 	}
 
@@ -247,6 +249,7 @@
 			rows: /^\d{1,2}$/.test(attr(el, "rows")) ? attr(el, "rows") : "",
 			highlight: ID.test(attr(el, "highlight")) ? attr(el, "highlight") : "",
 			logos: attr(el, "logos"),
+			live: attr(el, "live"),
 			accent: HEX.test(accent) ? accent.replace("#", "").toLowerCase() : "",
 			font: attr(el, "font") === "inherit" ? "inherit" : "system",
 			title: attr(el, "title"),

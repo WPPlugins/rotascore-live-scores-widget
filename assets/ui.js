@@ -32,6 +32,7 @@
 		rows: 0,
 		highlight: '',
 		logos: true,
+		live: false,
 		controls: true,
 		day: 'today',
 		names: {},
@@ -95,7 +96,10 @@
 			tz = '';
 		}
 		put( 'tz', tz );
-		if ( type === 'matches' ) {
+		if ( type === 'matches' && attrs.live === true ) {
+			// Live means now: no fixed day.
+			put( 'live', '1' );
+		} else if ( type === 'matches' ) {
 			const dates = data.dates || {};
 			put( 'date', attrs.date || ( attrs.day !== 'today' ? dates[ attrs.day ] : '' ) );
 		}
@@ -139,7 +143,10 @@
 		if ( attrs.controls === false ) {
 			parts.push( 'controls="0"' );
 		}
-		if ( attrs.type === 'matches' && attrs.day && attrs.day !== 'today' ) {
+		if ( attrs.type === 'matches' && attrs.live === true ) {
+			parts.push( 'live="1"' );
+		}
+		if ( attrs.type === 'matches' && attrs.live !== true && attrs.day && attrs.day !== 'today' ) {
 			parts.push( 'day="' + attrs.day + '"' );
 		}
 		if ( attrs.height > 0 ) {
@@ -472,7 +479,7 @@
 						names,
 						onChange: ( ids, nextNames ) => set( { id: ids[ 0 ] || '', names: nextNames } ),
 					} ),
-			type === 'matches'
+			type === 'matches' && attrs.live !== true
 				? el(
 					SelectControl,
 					noMargin( {
@@ -554,6 +561,17 @@
 					onChange: ( value ) => set( { logos: value } ),
 				} )
 			),
+			type === 'matches'
+				? el(
+					ToggleControl,
+					noMargin( {
+						label: __( 'Live matches only', 'rotascore-live-scores-widget' ),
+						help: __( 'Shows only the matches being played right now, and hides the day buttons.', 'rotascore-live-scores-widget' ),
+						checked: attrs.live === true,
+						onChange: ( value ) => set( { live: value } ),
+					} )
+				)
+				: null,
 			el(
 				ToggleControl,
 				noMargin( {
