@@ -38,7 +38,8 @@
 		names: {},
 	};
 
-	const MIN_HEIGHT = { standings: 380, matches: 400, team: 360 };
+	const MIN_HEIGHT = { standings: 380, scorers: 380, matches: 400, match: 420, team: 360 };
+	const TYPES = [ 'standings', 'scorers', 'matches', 'match', 'team' ];
 
 	function noMargin( props ) {
 		return Object.assign( { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }, props );
@@ -57,10 +58,31 @@
 		return ids.length ? ids : splitIds( attrs.id );
 	}
 
+	/** The match id of a bare id or a pasted Rotascore match link ('' when it is neither). */
+	function matchId( value ) {
+		const text = String( value || '' ).trim();
+		if ( DOMAIN_PATTERN.test( text ) ) {
+			return text;
+		}
+		let path = '';
+		try {
+			path = new URL( text, ORIGIN ).pathname;
+		} catch ( e ) {
+			return '';
+		}
+		const segments = path.split( '/' ).filter( Boolean );
+		const marker = segments.indexOf( 'match' );
+		const id = marker >= 0 ? segments[ marker + 2 ] : '';
+		return id && DOMAIN_PATTERN.test( id ) ? id : '';
+	}
+
 	/** True when the widget has what it needs to render. */
 	function isConfigured( attrs ) {
 		if ( attrs.type === 'matches' ) {
 			return leagueIds( attrs ).length > 0;
+		}
+		if ( attrs.type === 'match' ) {
+			return matchId( attrs.id ) !== '';
 		}
 		return DOMAIN_PATTERN.test( attrs.id || '' );
 	}
@@ -70,7 +92,7 @@
 	 * loader additionally reads the host page's colors; the preview uses the editor's mode.
 	 */
 	function buildSrc( attrs, hostTheme ) {
-		const type = [ 'standings', 'matches', 'team' ].indexOf( attrs.type ) === -1 ? 'standings' : attrs.type;
+		const type = TYPES.indexOf( attrs.type ) === -1 ? 'standings' : attrs.type;
 		const locale = LOCALES.some( ( item ) => item[ 0 ] === attrs.lang ) ? attrs.lang : 'en';
 		const query = [];
 		const put = ( key, value ) => {
@@ -82,7 +104,7 @@
 		if ( type === 'matches' ) {
 			put( 'leagues', leagueIds( attrs ).join( ',' ) );
 		} else {
-			path += '/' + encodeURIComponent( attrs.id );
+			path += '/' + encodeURIComponent( type === 'match' ? matchId( attrs.id ) : attrs.id );
 		}
 		const theme = attrs.theme === 'light' || attrs.theme === 'dark' ? attrs.theme : 'auto';
 		put( 'theme', theme );
@@ -120,7 +142,7 @@
 		if ( attrs.type === 'matches' ) {
 			parts.push( 'leagues="' + leagueIds( attrs ).join( ',' ) + '"' );
 		} else {
-			parts.push( 'id="' + ( attrs.id || '' ) + '"' );
+			parts.push( 'id="' + ( attrs.type === 'match' ? matchId( attrs.id ) : attrs.id || '' ) + '"' );
 		}
 		if ( attrs.theme && attrs.theme !== 'auto' ) {
 			parts.push( 'theme="' + attrs.theme + '"' );
@@ -434,7 +456,9 @@
 					value: type,
 					options: [
 						{ value: 'standings', label: __( 'League standings', 'rotascore-live-scores-widget' ) },
+						{ value: 'scorers', label: __( 'Top scorers', 'rotascore-live-scores-widget' ) },
 						{ value: 'matches', label: __( 'Fixtures and live scores', 'rotascore-live-scores-widget' ) },
+						{ value: 'match', label: __( 'Single match', 'rotascore-live-scores-widget' ) },
 						{ value: 'team', label: __( 'Team matches', 'rotascore-live-scores-widget' ) },
 					],
 					onChange: ( value ) => set( { type: value } ),
@@ -454,7 +478,18 @@
 					names,
 					onChange: ( ids, nextNames ) => set( { leagues: ids.join( ',' ), id: '', names: nextNames } ),
 				} )
-				: type === 'standings'
+				: type === 'match'
+					? el(
+						TextControl,
+						noMargin( {
+							key: 'match-id',
+							label: __( 'Match link or ID', 'rotascore-live-scores-widget' ),
+							help: __( 'Open the match on Rotascore and paste its address here.', 'rotascore-live-scores-widget' ),
+							value: attrs.id || '',
+							onChange: ( value ) => set( { id: value.trim() } ),
+						} )
+					)
+				: type === 'standings' || type === 'scorers'
 					? el( EntityPicker, {
 						key: 'league-single',
 						kind: 'leagues',
@@ -526,11 +561,11 @@
 					onChange: ( value ) => set( { width: value } ),
 				} )
 			),
-			type !== 'matches'
+			type !== 'matches' && type !== 'match'
 				? el(
 					TextControl,
 					noMargin( {
-						label: __( 'Rows (0 = all)', 'rotascore-live-scores-widget' ),
+						label: type === 'scorers' ? __( 'Rows (0 = 10)', 'rotascore-live-scores-widget' ) : __( 'Rows (0 = all)', 'rotascore-live-scores-widget' ),
 						type: 'number',
 						min: 0,
 						max: 30,
@@ -539,7 +574,7 @@
 					} )
 				)
 				: null,
-			type !== 'matches'
+			type === 'standings' || type === 'team'
 				? el( EntityPicker, {
 					key: 'highlight',
 					kind: 'teams',
@@ -553,14 +588,16 @@
 					onChange: ( ids, nextNames ) => set( { highlight: ids[ 0 ] || '', names: nextNames } ),
 				} )
 				: null,
-			el(
-				ToggleControl,
-				noMargin( {
-					label: __( 'Show team logos', 'rotascore-live-scores-widget' ),
-					checked: attrs.logos !== false,
-					onChange: ( value ) => set( { logos: value } ),
-				} )
-			),
+			type !== 'match'
+				? el(
+					ToggleControl,
+					noMargin( {
+						label: __( 'Show team logos', 'rotascore-live-scores-widget' ),
+						checked: attrs.logos !== false,
+						onChange: ( value ) => set( { logos: value } ),
+					} )
+				)
+				: null,
 			type === 'matches'
 				? el(
 					ToggleControl,
@@ -589,6 +626,7 @@
 		buildSrc,
 		buildShortcode,
 		isConfigured,
+		matchId,
 		leagueIds,
 		EntityPicker,
 		Preview,

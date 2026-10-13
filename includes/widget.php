@@ -95,7 +95,9 @@ class Rotascore_LSW_Widget extends WP_Widget {
 		$instance = wp_parse_args( (array) $instance, $this->defaults() );
 		$types    = array(
 			'standings' => __( 'League standings', 'rotascore-live-scores-widget' ),
+			'scorers'   => __( 'Top scorers', 'rotascore-live-scores-widget' ),
 			'matches'   => __( 'Fixtures and live scores', 'rotascore-live-scores-widget' ),
+			'match'     => __( 'Single match', 'rotascore-live-scores-widget' ),
 			'team'      => __( 'Team matches', 'rotascore-live-scores-widget' ),
 		);
 		$themes   = array(
@@ -122,7 +124,7 @@ class Rotascore_LSW_Widget extends WP_Widget {
 			</select>
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'id' ) ); ?>"><?php echo esc_html__( 'League id (standings) or team id (team matches)', 'rotascore-live-scores-widget' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'id' ) ); ?>"><?php echo esc_html__( 'League id (standings, top scorers), team id (team matches) or match link / id (single match)', 'rotascore-live-scores-widget' ); ?></label>
 			<input class="widefat" type="text" id="<?php echo esc_attr( $this->get_field_id( 'id' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'id' ) ); ?>" value="<?php echo esc_attr( $instance['id'] ); ?>">
 		</p>
 		<p>

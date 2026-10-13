@@ -24,7 +24,7 @@
 	}
 
 	const SHORTCODE_ATTRIBUTES = {
-		type: fromShortcode( 'string', ( named ) => ( [ 'standings', 'matches', 'team' ].indexOf( named.type ) !== -1 ? named.type : 'standings' ) ),
+		type: fromShortcode( 'string', ( named ) => ( [ 'standings', 'scorers', 'matches', 'match', 'team' ].indexOf( named.type ) !== -1 ? named.type : 'standings' ) ),
 		id: fromShortcode( 'string', ( named ) => named.id || '' ),
 		leagues: fromShortcode( 'string', ( named ) => named.leagues || '' ),
 		theme: fromShortcode( 'string', ( named ) => ( [ 'light', 'dark' ].indexOf( named.theme ) !== -1 ? named.theme : 'auto' ) ),
@@ -68,6 +68,26 @@
 				scope: [ 'inserter', 'transform' ],
 			},
 			{
+				name: 'scorers',
+				title: __( 'Rotascore Top Scorers', 'rotascore-live-scores-widget' ),
+				description: __( 'The top scorers, assists and cards of a football league this season.', 'rotascore-live-scores-widget' ),
+				icon: 'star-filled',
+				keywords: [ __( 'goals', 'rotascore-live-scores-widget' ), __( 'assists', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'scorers' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'match',
+				title: __( 'Rotascore Match', 'rotascore-live-scores-widget' ),
+				description: __( 'One football match with its score, minute and events.', 'rotascore-live-scores-widget' ),
+				icon: 'clock',
+				keywords: [ __( 'score', 'rotascore-live-scores-widget' ), __( 'events', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'match' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
 				name: 'team',
 				title: __( 'Rotascore Team Matches', 'rotascore-live-scores-widget' ),
 				description: __( 'The next and the recent matches of a football team.', 'rotascore-live-scores-widget' ),
@@ -107,7 +127,7 @@
 					attrs,
 					hostTheme: editorHostTheme(),
 					interactive: props.isSelected,
-					emptyText: __( 'Rotascore widget: choose a league or team in the block settings.', 'rotascore-live-scores-widget' ),
+					emptyText: __( 'Rotascore widget: choose a league, team or match in the block settings.', 'rotascore-live-scores-widget' ),
 				} )
 			);
 		},

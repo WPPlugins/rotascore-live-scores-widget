@@ -8,5 +8,5 @@
 
 return array(
 	'dependencies' => array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'rotascore-lsw-ui' ),
-	'version'      => '1.3.0',
+	'version'      => '1.4.0',
 );

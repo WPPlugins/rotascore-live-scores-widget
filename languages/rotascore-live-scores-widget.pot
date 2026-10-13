@@ -12,11 +12,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Domain: rotascore-live-scores-widget\n"
 
-#: assets/ui.js:419
+#: assets/ui.js:441
 msgid "Auto (fills the content area)"
 msgstr ""
 
-#: assets/ui.js:513 includes/widget.php:102
+#: assets/ui.js:548 includes/widget.php:104
 msgid "Auto (follows your site)"
 msgstr ""
 
@@ -32,15 +32,15 @@ msgstr ""
 msgid "Copy shortcode"
 msgstr ""
 
-#: assets/ui.js:515 includes/widget.php:104
+#: assets/ui.js:550 includes/widget.php:106
 msgid "Dark"
 msgstr ""
 
-#: assets/ui.js:486
+#: assets/ui.js:521
 msgid "Day"
 msgstr ""
 
-#: includes/widget.php:154
+#: includes/widget.php:156
 msgid "Day (fixtures only)"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 msgid "Documentation and FAQ"
 msgstr ""
 
-#: assets/ui.js:437 includes/widget.php:98
+#: assets/ui.js:460 includes/widget.php:99
 msgid "Fixtures and live scores"
 msgstr ""
 
@@ -64,72 +64,84 @@ msgstr ""
 msgid "Free football widgets: league standings, fixtures with live scores, and team matches. No account and no API key. Choose a league or team below, check the preview, then copy the shortcode into any post, page or page builder. In the block editor you can also use the \"Rotascore\" blocks, which have the same options."
 msgstr ""
 
-#: assets/ui.js:424
+#: assets/ui.js:446
 msgid "Full width"
 msgstr ""
 
-#: assets/ui.js:547
+#: assets/ui.js:582
 msgid "Highlight a team"
 msgstr ""
 
-#: includes/widget.php:166
+#: includes/widget.php:168
 msgid "Highlight a team (team id)"
 msgstr ""
 
-#: assets/ui.js:501
+#: assets/ui.js:536
 msgid "Language"
 msgstr ""
 
-#: includes/widget.php:150
+#: includes/widget.php:152
 msgid "Language code (for example en, tr, de, pt-PT)"
 msgstr ""
 
-#: assets/ui.js:462
+#: assets/ui.js:497
 msgid "League"
 msgstr ""
 
-#: includes/widget.php:125
-msgid "League id (standings) or team id (team matches)"
+#: includes/widget.php:127
+msgid "League id (standings, top scorers), team id (team matches) or match link / id (single match)"
 msgstr ""
 
-#: includes/widget.php:129
+#: includes/widget.php:131
 msgid "League ids for fixtures (comma separated, up to 10)"
 msgstr ""
 
-#: assets/ui.js:436 includes/widget.php:97
+#: assets/ui.js:458 includes/widget.php:97
 msgid "League standings"
 msgstr ""
 
-#: assets/ui.js:449
+#: assets/ui.js:473
 msgid "Leagues (up to 10)"
 msgstr ""
 
-#: assets/ui.js:578 includes/widget.php:174
+#: assets/ui.js:615 includes/widget.php:176
 msgid "Let visitors change language, league and theme"
 msgstr ""
 
-#: assets/ui.js:514 includes/widget.php:103
+#: assets/ui.js:549 includes/widget.php:105
 msgid "Light"
 msgstr ""
 
-#: assets/ui.js:568
+#: assets/ui.js:605
 msgid "Live matches only"
 msgstr ""
 
+#: assets/ui.js:486
+msgid "Match link or ID"
+msgstr ""
+
 #. translators: %s: link to the Settings > Rotascore Widgets page.
-#: includes/widget.php:136
+#: includes/widget.php:138
 msgid "Not sure about the ids? Pick your league or team by name in the %s; the shortcode it creates contains them."
 msgstr ""
 
-#: assets/ui.js:305
+#: assets/ui.js:327
 msgid "Nothing found."
+msgstr ""
+
+#: block/editor.js:83
+msgid "One football match with its score, minute and events."
+msgstr ""
+
+#: assets/ui.js:487
+msgid "Open the match on Rotascore and paste its address here."
 msgstr ""
 
 #: assets/admin.js:71
 msgid "Preview"
 msgstr ""
 
-#: assets/ui.js:289
+#: assets/ui.js:311
 msgid "Remove"
 msgstr ""
 
@@ -141,75 +153,95 @@ msgstr ""
 msgid "Rotascore Live Scores"
 msgstr ""
 
+#: block/editor.js:82
+msgid "Rotascore Match"
+msgstr ""
+
 #: block/editor.js:52
 msgid "Rotascore Standings"
 msgstr ""
 
-#: block/editor.js:72
+#: block/editor.js:92
 msgid "Rotascore Team Matches"
+msgstr ""
+
+#: block/editor.js:72
+msgid "Rotascore Top Scorers"
 msgstr ""
 
 #: includes/admin.php:18 includes/admin.php:19 includes/admin.php:70
 msgid "Rotascore Widgets"
 msgstr ""
 
-#: includes/render.php:255
+#: includes/render.php:290
 msgid "Rotascore football fixtures and live scores widget"
 msgstr ""
 
-#: includes/render.php:259
+#: includes/render.php:294
+msgid "Rotascore football match widget"
+msgstr ""
+
+#: includes/render.php:298
 msgid "Rotascore football standings widget"
 msgstr ""
 
-#: includes/render.php:257
+#: includes/render.php:296
 msgid "Rotascore football team widget"
+msgstr ""
+
+#: includes/render.php:292
+msgid "Rotascore football top scorers widget"
 msgstr ""
 
 #: includes/admin.php:81
 msgid "Rotascore widget builder"
 msgstr ""
 
-#: assets/ui.js:400
+#: assets/ui.js:422
 msgid "Rotascore widget preview"
 msgstr ""
 
-#: block/editor.js:110
-msgid "Rotascore widget: choose a league or team in the block settings."
+#: block/editor.js:130
+msgid "Rotascore widget: choose a league, team or match in the block settings."
 msgstr ""
 
-#: includes/render.php:274
-msgid "Rotascore widget: please choose a league or team in the widget settings."
+#: includes/render.php:313
+msgid "Rotascore widget: please choose a league, team or match in the widget settings."
 msgstr ""
 
-#: assets/ui.js:533 includes/widget.php:162
+#: assets/ui.js:568
+msgid "Rows (0 = 10)"
+msgstr ""
+
+#: assets/ui.js:568 includes/widget.php:164
 msgid "Rows (0 = all)"
 msgstr ""
 
-#: assets/ui.js:451 assets/ui.js:464
+#: assets/ui.js:475 assets/ui.js:499
 msgid "Search a league, for example Premier League"
 msgstr ""
 
-#: assets/ui.js:549
+#: assets/ui.js:584
 msgid "Search a team to draw in bold"
 msgstr ""
 
-#: assets/ui.js:476
+#: assets/ui.js:511
 msgid "Search a team, for example Arsenal"
 msgstr ""
 
-#: assets/ui.js:450 assets/ui.js:463
+#: assets/ui.js:474 assets/ui.js:498
 msgid "Search leagues"
 msgstr ""
 
-#: assets/ui.js:475
+#: assets/ui.js:510
 msgid "Search teams"
 msgstr ""
 
-#: assets/ui.js:548
+#: assets/ui.js:583
 msgid "Search teams to highlight"
 msgstr ""
 
-#: assets/ui.js:299
+#: assets/ui.js:321
 msgid "Searching…"
 msgstr ""
 
@@ -221,27 +253,31 @@ msgstr ""
 msgid "Shortcode generator"
 msgstr ""
 
-#: assets/ui.js:559 includes/widget.php:171
+#: assets/ui.js:595 includes/widget.php:173
 msgid "Show team logos"
 msgstr ""
 
-#: assets/ui.js:569
+#: assets/ui.js:606
 msgid "Shows only the matches being played right now, and hides the day buttons."
+msgstr ""
+
+#: assets/ui.js:461 includes/widget.php:100
+msgid "Single match"
 msgstr ""
 
 #: includes/admin.php:83
 msgid "Support: help@rotascore.com"
 msgstr ""
 
-#: assets/ui.js:474
+#: assets/ui.js:509
 msgid "Team"
 msgstr ""
 
-#: assets/ui.js:438 includes/widget.php:99
+#: assets/ui.js:462 includes/widget.php:101
 msgid "Team matches"
 msgstr ""
 
-#: assets/ui.js:301
+#: assets/ui.js:323
 msgid "The Rotascore search is not reachable right now. Please try again in a moment."
 msgstr ""
 
@@ -249,7 +285,7 @@ msgstr ""
 msgid "The generator needs JavaScript. Without it you can write the shortcode by hand, see the documentation."
 msgstr ""
 
-#: block/editor.js:73
+#: block/editor.js:93
 msgid "The next and the recent matches of a football team."
 msgstr ""
 
@@ -261,43 +297,51 @@ msgstr ""
 msgid "The table of a football league, updated automatically."
 msgstr ""
 
-#: assets/ui.js:510 includes/widget.php:142
+#: block/editor.js:73
+msgid "The top scorers, assists and cards of a football league this season."
+msgstr ""
+
+#: assets/ui.js:545 includes/widget.php:144
 msgid "Theme"
 msgstr ""
 
-#: includes/widget.php:113
+#: includes/widget.php:115
 msgid "Title"
 msgstr ""
 
-#: assets/ui.js:490 includes/widget.php:107
+#: assets/ui.js:525 includes/widget.php:109
 msgid "Today"
 msgstr ""
 
-#: assets/ui.js:487
+#: assets/ui.js:522
 msgid "Today follows each visitor. Yesterday and tomorrow are fixed when the page is generated, so a cached page can show an outdated day."
 msgstr ""
 
-#: assets/ui.js:492 includes/widget.php:109
+#: assets/ui.js:527 includes/widget.php:111
 msgid "Tomorrow"
 msgstr ""
 
-#: assets/ui.js:303
+#: assets/ui.js:459 includes/widget.php:98
+msgid "Top scorers"
+msgstr ""
+
+#: assets/ui.js:325
 msgid "Type at least 2 letters of the team name."
 msgstr ""
 
-#: assets/ui.js:433 includes/widget.php:117
+#: assets/ui.js:455 includes/widget.php:119
 msgid "Widget"
 msgstr ""
 
-#: block/editor.js:102
+#: block/editor.js:122
 msgid "Widget settings"
 msgstr ""
 
-#: assets/ui.js:523
+#: assets/ui.js:558
 msgid "Width"
 msgstr ""
 
-#: assets/ui.js:491 includes/widget.php:108
+#: assets/ui.js:526 includes/widget.php:110
 msgid "Yesterday"
 msgstr ""
 
@@ -306,11 +350,23 @@ msgid "Your shortcode"
 msgstr ""
 
 #: block/editor.js:75
+msgid "assists"
+msgstr ""
+
+#: block/editor.js:95
 msgid "club"
+msgstr ""
+
+#: block/editor.js:85
+msgid "events"
 msgstr ""
 
 #: block/editor.js:65
 msgid "fixtures"
+msgstr ""
+
+#: block/editor.js:75
+msgid "goals"
 msgstr ""
 
 #: block/editor.js:55
@@ -321,7 +377,11 @@ msgstr ""
 msgid "results"
 msgstr ""
 
-#: includes/widget.php:137
+#: block/editor.js:85
+msgid "score"
+msgstr ""
+
+#: includes/widget.php:139
 msgid "shortcode generator"
 msgstr ""
 
@@ -329,7 +389,7 @@ msgstr ""
 msgid "table"
 msgstr ""
 
-#: block/editor.js:75
+#: block/editor.js:95
 msgid "team"
 msgstr ""
 

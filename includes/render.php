@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function rotascore_lsw_types() {
-	return array( 'standings', 'matches', 'team' );
+	return array( 'standings', 'scorers', 'matches', 'match', 'team' );
 }
 
 /**
@@ -106,7 +106,9 @@ function rotascore_lsw_day_date( $day ) {
 function rotascore_lsw_default_heights() {
 	return array(
 		'standings' => 380,
+		'scorers'   => 380,
 		'matches'   => 400,
+		'match'     => 420,
 		'team'      => 360,
 	);
 }
@@ -134,6 +136,27 @@ function rotascore_lsw_sanitize_ids( $value ) {
 }
 
 /**
+ * The match id of what an editor enters: the bare id, or a Rotascore match link
+ * (/{locale}/match/{slug}/{id}, any section after the id). Empty when it is neither.
+ *
+ * @param string $value Raw id or link.
+ * @return string
+ */
+function rotascore_lsw_parse_match_id( $value ) {
+	$value = trim( (string) $value );
+	if ( preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $value ) ) {
+		return $value;
+	}
+	$path     = (string) wp_parse_url( $value, PHP_URL_PATH );
+	$segments = array_values( array_filter( explode( '/', $path ), 'strlen' ) );
+	$marker   = array_search( 'match', $segments, true );
+	if ( false === $marker || ! isset( $segments[ $marker + 2 ] ) ) {
+		return '';
+	}
+	return preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $segments[ $marker + 2 ] ) ? $segments[ $marker + 2 ] : '';
+}
+
+/**
  * Sanitizes raw attributes against the embed contract. Invalid values fall
  * back to safe defaults; a missing or invalid id yields an empty id list
  * (nothing rendered).
@@ -157,6 +180,7 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 			'controls'  => '1',
 			'rows'      => '',
 			'highlight' => '',
+			'group'     => '',
 			'logos'     => '1',
 			'live'      => '0',
 			'day'       => 'today',
@@ -172,6 +196,11 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 	$ids = rotascore_lsw_sanitize_ids( '' !== trim( (string) $atts['leagues'] ) ? $atts['leagues'] : $atts['id'] );
 	if ( 'matches' !== $type ) {
 		$ids = array_slice( $ids, 0, 1 );
+	}
+	// A single match is entered as its link or id.
+	if ( 'match' === $type ) {
+		$match_id = rotascore_lsw_parse_match_id( '' !== trim( (string) $atts['id'] ) ? $atts['id'] : $atts['leagues'] );
+		$ids      = '' === $match_id ? array() : array( $match_id );
 	}
 
 	// Older shortcodes used theme="light" as the default; the new default follows the host page.
@@ -240,7 +269,13 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$highlight = '';
 	}
 
-	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos', 'live', 'day' );
+	// The group tab a standings widget opens on (a league with several groups).
+	$group = trim( (string) $atts['group'] );
+	if ( 'standings' !== $type || ! preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $group ) ) {
+		$group = '';
+	}
+
+	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'group', 'logos', 'live', 'day' );
 }
 
 /**
@@ -253,6 +288,10 @@ function rotascore_lsw_title( $type ) {
 	switch ( $type ) {
 		case 'matches':
 			return __( 'Rotascore football fixtures and live scores widget', 'rotascore-live-scores-widget' );
+		case 'scorers':
+			return __( 'Rotascore football top scorers widget', 'rotascore-live-scores-widget' );
+		case 'match':
+			return __( 'Rotascore football match widget', 'rotascore-live-scores-widget' );
 		case 'team':
 			return __( 'Rotascore football team widget', 'rotascore-live-scores-widget' );
 		default:
@@ -271,7 +310,7 @@ function rotascore_lsw_render( $atts = array() ) {
 
 	if ( empty( $clean['ids'] ) ) {
 		if ( current_user_can( 'edit_posts' ) ) {
-			return '<p>' . esc_html__( 'Rotascore widget: please choose a league or team in the widget settings.', 'rotascore-live-scores-widget' ) . '</p>';
+			return '<p>' . esc_html__( 'Rotascore widget: please choose a league, team or match in the widget settings.', 'rotascore-live-scores-widget' ) . '</p>';
 		}
 		return '';
 	}
@@ -305,6 +344,9 @@ function rotascore_lsw_render( $atts = array() ) {
 	if ( $clean['rows'] > 0 ) {
 		$attributes['data-rows'] = (string) $clean['rows'];
 	}
+	if ( '' !== $clean['group'] ) {
+		$attributes['data-group'] = $clean['group'];
+	}
 	if ( '' !== $clean['highlight'] ) {
 		$attributes['data-highlight'] = $clean['highlight'];
 	}
@@ -336,8 +378,9 @@ function rotascore_lsw_render( $atts = array() ) {
 
 /**
  * Shortcode callback:
- * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1" live="0" day="today"]
- * and, for fixtures, leagues="id1,id2" instead of id.
+ * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" group="" logos="1" live="0" day="today"]
+ * for fixtures, leagues="id1,id2" instead of id; type="scorers" takes a league id,
+ * type="match" a match id or a Rotascore match link.
  *
  * @param array|string $atts Shortcode attributes.
  * @return string
@@ -358,6 +401,7 @@ function rotascore_lsw_shortcode( $atts ) {
 				'controls'  => '1',
 				'rows'      => '',
 				'highlight' => '',
+				'group'     => '',
 				'logos'     => '1',
 				'live'      => '0',
 				'day'       => 'today',

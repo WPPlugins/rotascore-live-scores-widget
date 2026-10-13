@@ -1,6 +1,6 @@
 /*! Rotascore widget loader v1 (bundled copy of https://www.rotascore.com/embed/v1.js, origin fixed). No cookies, no tracking, no dependencies.
  *
- * Finds every <div class="rotascore-widget" data-type="standings|matches|team">
+ * Finds every <div class="rotascore-widget" data-type="standings|scorers|matches|match|team">
  * on the page and fills it with the widget iframe. It reads the host page's
  * look (background, text colour, link colour, font size, system font, language)
  * so the widget matches without configuration, keeps the iframe's height in
@@ -31,8 +31,8 @@
 		BY_LOWER[tag.toLowerCase()] = tag;
 	});
 	var LATAM = /^es-(mx|ar|co|cl|pe|ve|uy|py|bo|ec|cr|pa|do|gt|hn|ni|sv|pr|cu|us|419)$/;
-	var TYPES = { standings: 1, matches: 1, team: 1 };
-	var MIN_HEIGHT = { matches: 400, standings: 380, team: 360 };
+	var TYPES = { standings: 1, scorers: 1, matches: 1, match: 1, team: 1 };
+	var MIN_HEIGHT = { matches: 400, standings: 380, scorers: 380, match: 420, team: 360 };
 	var FONTS = {
 		"helvetica neue": "helvetica",
 		helvetica: "helvetica",
@@ -205,6 +205,7 @@
 		put("date", w.date);
 		if (w.controls === "0") put("controls", "0");
 		put("rows", w.rows);
+		put("group", w.group);
 		put("highlight", w.highlight);
 		if (w.logos === "0") put("logos", "0");
 		if (w.live === "1" && w.type === "matches") put("live", "1");
@@ -247,6 +248,7 @@
 			date: /^\d{4}-\d{2}-\d{2}$/.test(attr(el, "date")) ? attr(el, "date") : "",
 			controls: attr(el, "controls"),
 			rows: /^\d{1,2}$/.test(attr(el, "rows")) ? attr(el, "rows") : "",
+			group: ID.test(attr(el, "group")) ? attr(el, "group") : "",
 			highlight: ID.test(attr(el, "highlight")) ? attr(el, "highlight") : "",
 			logos: attr(el, "logos"),
 			live: attr(el, "live"),
