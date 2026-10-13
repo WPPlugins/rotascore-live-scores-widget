@@ -237,9 +237,10 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$date = '';
 	}
 
-	// The embed only knows absolute dates, so "yesterday"/"tomorrow" become a date when the
-	// page is rendered. An explicit date wins. Today stays unset so the widget keeps following
-	// the visitor's own today (and its live polling).
+	// "yesterday"/"tomorrow" stay a marker (data-day): the loader turns it into a date in the
+	// visitor's browser when the page runs. A date computed here would be frozen by every full-page
+	// cache (hours to days old). An explicit date wins. Today stays unset so the widget keeps
+	// following the visitor's own today (and its live polling).
 	$day = sanitize_key( (string) $atts['day'] );
 	if ( ! in_array( $day, rotascore_lsw_days(), true ) ) {
 		$day = 'today';
@@ -247,12 +248,11 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 	// Live-only is off unless explicitly on (block boolean or shortcode "1"), and only the
 	// fixtures widget has it. It always shows "now", so it never needs a fixed day.
 	$live = ( 'matches' === $type && ( true === $atts['live'] || '1' === (string) $atts['live'] ) ) ? '1' : '0';
-	if ( 'matches' === $type && '' === $date && 'today' !== $day && '0' === $live ) {
-		$date = rotascore_lsw_day_date( $day );
-		// The date is a calendar day of the site, so read it in the site's zone too.
-		if ( '' === $tz && false !== strpos( wp_timezone_string(), '/' ) ) {
-			$tz = wp_timezone_string();
-		}
+	if ( 'matches' !== $type || '' !== $date || '0' !== $live ) {
+		$day = 'today';
+	} elseif ( 'today' !== $day && '' === $tz && false !== strpos( wp_timezone_string(), '/' ) ) {
+		// The day is a calendar day of the site, so the loader reads it in the site's zone too.
+		$tz = wp_timezone_string();
 	}
 
 	// The block passes real booleans, the shortcode strings.
@@ -337,6 +337,8 @@ function rotascore_lsw_render( $atts = array() ) {
 	}
 	if ( '' !== $clean['date'] ) {
 		$attributes['data-date'] = $clean['date'];
+	} elseif ( 'today' !== $clean['day'] ) {
+		$attributes['data-day'] = $clean['day'];
 	}
 	if ( '0' === $clean['controls'] ) {
 		$attributes['data-controls'] = '0';

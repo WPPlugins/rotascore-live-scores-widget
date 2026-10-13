@@ -4,7 +4,7 @@ Tags: football, soccer, live score, livescore, standings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,6 +130,10 @@ No. The widget shows a small "Rotascore" link as part of the free service, and t
 
 The widget resizes itself to its content when your theme prints scripts in the footer. You can also set the `height` attribute to change the space reserved while it loads.
 
+= My theme loads page content with JavaScript (popups, tabs, single-page navigation). =
+
+Widgets inserted after the page has loaded are picked up automatically. If your theme replaces content in a way that is not noticed, call `window.RotascoreWidgets.scan()` once after inserting the widget container.
+
 = Where do I get help? =
 
 Write to help@rotascore.com or use the support forum of this plugin on WordPress.org.
@@ -146,6 +150,12 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 8. Cup group stages: group tabs and zone legend in the standings widget.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fix: `day="yesterday"` and `day="tomorrow"` are now worked out in the visitor's browser instead of when the page is built, so a page cache (WP Rocket, LiteSpeed, W3 Total Cache, Cloudflare) can no longer pin the fixtures widget to an old day.
+* Fix: widgets added to the page after it loaded (single-page themes, popups, AJAX tabs) are set up automatically; widgets that leave the page are cleaned up.
+* Fix: the bundled loader ignores a script URL that is not a Rotascore address, so a JavaScript optimiser that re-serves it from your own domain cannot break the widget.
+* Fix: a widget left open keeps updating (retries after a failed load, moves on after midnight, follows matches that are delayed or interrupted) and stops showing "live" when it cannot refresh.
 
 = 1.4.0 =
 * New: top scorers widget (`type="scorers"`): goals, assists and cards of a league for the season, with a block variation "Rotascore Top Scorers".
@@ -178,6 +188,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 * First release: shortcode, Gutenberg block, standings, fixtures and team widgets, light and dark themes, 53 languages.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Fixes yesterday/tomorrow fixtures on sites with a page cache, and widgets that are inserted after the page loads. Existing shortcodes and blocks keep working unchanged.
 
 = 1.4.0 =
 New top scorers and single match widgets, and group tabs in the standings widget. Existing shortcodes and blocks keep working unchanged.
