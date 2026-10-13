@@ -2,23 +2,31 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "rotascore/widget",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"title": "Rotascore Widget",
 	"category": "embed",
 	"icon": "awards",
 	"description": "Embed a free Rotascore football widget: standings, fixtures and live scores, or a team.",
-	"keywords": [ "football", "soccer", "live scores", "standings" ],
+	"keywords": [ "football", "soccer", "live score", "standings", "fixtures" ],
 	"textdomain": "rotascore-live-scores-widget",
 	"attributes": {
 		"type": { "type": "string", "default": "standings" },
 		"id": { "type": "string", "default": "" },
 		"leagues": { "type": "string", "default": "" },
 		"theme": { "type": "string", "default": "auto" },
-		"controls": { "type": "boolean", "default": true },
-		"rows": { "type": "number", "default": 0 },
 		"lang": { "type": "string", "default": "en" },
-		"height": { "type": "number", "default": 0 }
+		"width": { "type": "string", "default": "" },
+		"height": { "type": "number", "default": 0 },
+		"rows": { "type": "number", "default": 0 },
+		"highlight": { "type": "string", "default": "" },
+		"logos": { "type": "boolean", "default": true },
+		"controls": { "type": "boolean", "default": true },
+		"day": { "type": "string", "default": "today" },
+		"tz": { "type": "string", "default": "" },
+		"date": { "type": "string", "default": "" },
+		"names": { "type": "object", "default": {} }
 	},
 	"supports": { "html": false, "align": [ "wide", "full" ] },
-	"editorScript": "file:./editor.js"
+	"editorScript": "file:./editor.js",
+	"editorStyle": "rotascore-lsw-ui"
 }

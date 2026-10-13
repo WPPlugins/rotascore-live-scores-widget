@@ -1,34 +1,94 @@
 /**
- * Editor UI of the rotascore/widget block. No build step: plain
- * wp.element.createElement. Output is rendered on the server (PHP).
+ * Editor UI of the rotascore/widget block. No build step: plain wp.element.createElement
+ * on top of the shared pickers, fields and live preview in assets/ui.js. The front end is
+ * rendered on the server (PHP), the editor shows the real widget in an iframe.
  */
 ( function ( wp ) {
 	'use strict';
 
-	var el = wp.element.createElement;
-	var __ = wp.i18n.__;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var useBlockProps = wp.blockEditor.useBlockProps;
-	var PanelBody = wp.components.PanelBody;
-	var SelectControl = wp.components.SelectControl;
-	var TextControl = wp.components.TextControl;
-	var ToggleControl = wp.components.ToggleControl;
-	var ServerSideRender = wp.serverSideRender;
-	var domain = 'rotascore-live-scores-widget';
+	const el = wp.element.createElement;
+	const { __ } = wp.i18n;
+	const { InspectorControls, useBlockProps } = wp.blockEditor;
+	const { PanelBody } = wp.components;
+	const ui = window.RotascoreLSW;
 
-	// Native language names, as in the Rotascore site's own language list.
-	var LOCALES = [
-		['ar','العربية'],['az','Azərbaycanca'],['bg','Български'],['bn','বাংলা'],['ca','Català'],['cs','Čeština'],['da','Dansk'],['de','Deutsch'],['el','Ελληνικά'],['en','English'],['es','Español'],['es-419','Español (Latinoamérica)'],['fa','فارسی'],['fi','Suomi'],['fil','Filipino'],['fr','Français'],['he','עברית'],['hi','हिन्दी'],['hr','Hrvatski'],['hu','Magyar'],['id','Indonesia'],['it','Italiano'],['ja','日本語'],['ka','ქართული'],['kk','Қазақша'],['km','ខ្មែរ'],['kn','ಕನ್ನಡ'],['ko','한국어'],['lo','ລາວ'],['ms','Bahasa Melayu'],['my','မြန်မာ'],['nb','Norsk bokmål'],['nl','Nederlands'],['pl','Polski'],['pt','Português'],['pt-PT','Português (Portugal)'],['ro','Română'],['ru','Русский'],['sk','Slovenčina'],['sl','Slovenščina'],['sq','Shqip'],['sr','Srpski'],['sv','Svenska'],['sw','Kiswahili'],['ta','தமிழ்'],['te','తెలుగు'],['th','ไทย'],['tr','Türkçe'],['uk','Українська'],['ur','اردو'],['vi','Tiếng Việt'],['zh','简体中文'],['zh-Hant','繁體中文']
-	];
+	/**
+	 * Maps one [rotascore ...] attribute to a block attribute. The shortcode converter hands
+	 * the callback { named, numeric }.
+	 */
+	function fromShortcode( type, read ) {
+		return {
+			type,
+			shortcode: ( shortcode ) => read( shortcode.named || {} ),
+		};
+	}
 
-	var languageOptions = LOCALES.map( function ( item ) {
-		return { value: item[ 0 ], label: item[ 1 ] };
-	} );
+	const SHORTCODE_ATTRIBUTES = {
+		type: fromShortcode( 'string', ( named ) => ( [ 'standings', 'matches', 'team' ].indexOf( named.type ) !== -1 ? named.type : 'standings' ) ),
+		id: fromShortcode( 'string', ( named ) => named.id || '' ),
+		leagues: fromShortcode( 'string', ( named ) => named.leagues || '' ),
+		theme: fromShortcode( 'string', ( named ) => ( [ 'light', 'dark' ].indexOf( named.theme ) !== -1 ? named.theme : 'auto' ) ),
+		lang: fromShortcode( 'string', ( named ) => named.lang || 'en' ),
+		width: fromShortcode( 'string', ( named ) => named.width || '' ),
+		height: fromShortcode( 'number', ( named ) => parseInt( named.height, 10 ) || 0 ),
+		rows: fromShortcode( 'number', ( named ) => parseInt( named.rows, 10 ) || 0 ),
+		highlight: fromShortcode( 'string', ( named ) => named.highlight || '' ),
+		logos: fromShortcode( 'boolean', ( named ) => named.logos !== '0' ),
+		controls: fromShortcode( 'boolean', ( named ) => named.controls !== '0' ),
+		day: fromShortcode( 'string', ( named ) => ( [ 'yesterday', 'tomorrow' ].indexOf( named.day ) !== -1 ? named.day : 'today' ) ),
+		tz: fromShortcode( 'string', ( named ) => named.tz || '' ),
+		date: fromShortcode( 'string', ( named ) => named.date || '' ),
+	};
+
+	function editorHostTheme() {
+		return window.matchMedia && window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
+	}
 
 	wp.blocks.registerBlockType( 'rotascore/widget', {
+		variations: [
+			{
+				name: 'standings',
+				title: __( 'Rotascore Standings', 'rotascore-live-scores-widget' ),
+				description: __( 'The table of a football league, updated automatically.', 'rotascore-live-scores-widget' ),
+				icon: 'awards',
+				keywords: [ __( 'table', 'rotascore-live-scores-widget' ), __( 'league', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'standings' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'matches',
+				title: __( 'Rotascore Live Scores', 'rotascore-live-scores-widget' ),
+				description: __( 'Fixtures, results and live scores of one or more leagues.', 'rotascore-live-scores-widget' ),
+				icon: 'calendar-alt',
+				keywords: [ __( 'fixtures', 'rotascore-live-scores-widget' ), __( 'results', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'matches' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'team',
+				title: __( 'Rotascore Team Matches', 'rotascore-live-scores-widget' ),
+				description: __( 'The next and the recent matches of a football team.', 'rotascore-live-scores-widget' ),
+				icon: 'groups',
+				keywords: [ __( 'club', 'rotascore-live-scores-widget' ), __( 'team', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'team' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+		],
+		transforms: {
+			from: [
+				{
+					type: 'shortcode',
+					tag: 'rotascore',
+					attributes: SHORTCODE_ATTRIBUTES,
+				},
+			],
+		},
 		edit: function ( props ) {
-			var attrs = props.attributes;
-			var set = props.setAttributes;
+			const attrs = props.attributes;
+			const set = props.setAttributes;
 
 			return el(
 				'div',
@@ -38,76 +98,20 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Widget settings', domain ), initialOpen: true },
-						el( SelectControl, {
-							label: __( 'Type', domain ),
-							value: attrs.type,
-							options: [
-								{ value: 'standings', label: __( 'League standings', domain ) },
-								{ value: 'matches', label: __( 'League fixtures and live scores', domain ) },
-								{ value: 'team', label: __( 'Team', domain ) }
-							],
-							onChange: function ( value ) { set( { type: value } ); }
-						} ),
-						attrs.type === 'matches'
-							? el( TextControl, {
-								label: __( 'League ids (comma separated, up to 10)', domain ),
-								help: __( 'Find the ids on rotascore.com/widgets', domain ),
-								value: attrs.leagues || attrs.id,
-								onChange: function ( value ) {
-									set( { leagues: value.replace( /[^A-Za-z0-9_,-]/g, '' ).slice( 0, 700 ), id: '' } );
-								}
-							} )
-							: el( TextControl, {
-								label: __( 'League or team id', domain ),
-								help: __( 'Find the id on rotascore.com/widgets', domain ),
-								value: attrs.id,
-								onChange: function ( value ) {
-									set( { id: value.replace( /[^A-Za-z0-9_-]/g, '' ).slice( 0, 64 ) } );
-								}
-							} ),
-						el( SelectControl, {
-							label: __( 'Theme', domain ),
-							value: attrs.theme,
-							options: [
-								{ value: 'auto', label: __( 'Auto (follows your site)', domain ) },
-								{ value: 'light', label: __( 'Light', domain ) },
-								{ value: 'dark', label: __( 'Dark', domain ) }
-							],
-							onChange: function ( value ) { set( { theme: value } ); }
-						} ),
-						el( SelectControl, {
-							label: __( 'Language', domain ),
-							value: attrs.lang,
-							options: languageOptions,
-							onChange: function ( value ) { set( { lang: value } ); }
-						} ),
-						el( ToggleControl, {
-							label: __( 'Let visitors change language, league and theme', domain ),
-							checked: attrs.controls,
-							onChange: function ( value ) { set( { controls: value } ); }
-						} ),
-						el( TextControl, {
-							label: __( 'Rows (standings and team, 0 = all)', domain ),
-							type: 'number',
-							value: attrs.rows,
-							onChange: function ( value ) { set( { rows: parseInt( value, 10 ) || 0 } ); }
-						} ),
-						el( TextControl, {
-							label: __( 'Height (px)', domain ),
-							type: 'number',
-							value: attrs.height,
-							onChange: function ( value ) { set( { height: parseInt( value, 10 ) || 0 } ); }
-						} )
+						{ title: __( 'Widget settings', 'rotascore-live-scores-widget' ), initialOpen: true },
+						el( ui.WidgetFields, { attrs, set } )
 					)
 				),
-				( attrs.id || attrs.leagues )
-					? el( ServerSideRender, { block: 'rotascore/widget', attributes: attrs } )
-					: el( 'p', null, __( 'Rotascore widget: enter a league or team id in the block settings.', domain ) )
+				el( ui.Preview, {
+					attrs,
+					hostTheme: editorHostTheme(),
+					interactive: props.isSelected,
+					emptyText: __( 'Rotascore widget: choose a league or team in the block settings.', 'rotascore-live-scores-widget' ),
+				} )
 			);
 		},
 		save: function () {
 			return null;
-		}
+		},
 	} );
 }( window.wp ) );

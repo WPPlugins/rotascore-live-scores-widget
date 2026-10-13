@@ -1,0 +1,150 @@
+/* Shared styles of the block sidebar, the live preview and the Settings > Rotascore Widgets page. */
+.rotascore-lsw-picker {
+	margin: 0 0 16px;
+}
+
+.rotascore-lsw-picker-label {
+	display: block;
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.rotascore-lsw-chips,
+.rotascore-lsw-results {
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.rotascore-lsw-results {
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.rotascore-lsw-chip {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 4px;
+	padding: 4px 4px 4px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	background: #f6f7f7;
+}
+
+.rotascore-lsw-chip-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rotascore-lsw-logo {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
+.rotascore-lsw-logo.is-empty {
+	display: inline-block;
+	border-radius: 50%;
+	background: #dcdcde;
+}
+
+.rotascore-lsw-result {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-bottom: 1px solid #f0f0f1;
+	background: transparent;
+	text-align: start;
+	cursor: pointer;
+}
+
+.rotascore-lsw-result:hover,
+.rotascore-lsw-result:focus {
+	background: #f0f0f1;
+}
+
+.rotascore-lsw-result.is-selected {
+	background: #f0f6fc;
+	box-shadow: inset 3px 0 0 #2271b1;
+}
+
+.rotascore-lsw-result-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rotascore-lsw-result-sub,
+.rotascore-lsw-hint {
+	color: #757575;
+	font-size: 12px;
+}
+
+.rotascore-lsw-preview {
+	position: relative;
+	width: 100%;
+	margin: 0 auto;
+}
+
+.rotascore-lsw-preview iframe {
+	display: block;
+	width: 100%;
+	border: 0;
+	background: transparent;
+	color-scheme: light;
+}
+
+.rotascore-lsw-shield {
+	position: absolute;
+	inset: 0;
+}
+
+.rotascore-lsw-empty {
+	padding: 24px;
+	border: 1px dashed #c3c4c7;
+	text-align: center;
+}
+
+/* Admin page */
+.rotascore-lsw-admin {
+	display: grid;
+	grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+	gap: 24px;
+	max-width: 1200px;
+	margin-top: 16px;
+}
+
+.rotascore-lsw-admin-panel {
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.rotascore-lsw-admin-panel > * + * {
+	margin-top: 16px;
+}
+
+.rotascore-lsw-shortcode {
+	width: 100%;
+	font-family: Menlo, Consolas, monospace;
+}
+
+.rotascore-lsw-links {
+	margin: 24px 0 0;
+}
+
+@media (max-width: 960px) {
+	.rotascore-lsw-admin {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

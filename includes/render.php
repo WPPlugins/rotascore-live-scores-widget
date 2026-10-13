@@ -36,6 +36,68 @@ function rotascore_lsw_locales() {
 }
 
 /**
+ * Maps a WordPress locale (tr_TR, pt_BR, zh_TW ...) to the closest widget locale.
+ * Used only to preselect the language in the editor; unknown locales give "en".
+ *
+ * @param string $wp_locale WordPress locale.
+ * @return string
+ */
+function rotascore_lsw_locale_from_wp( $wp_locale ) {
+	$tag     = strtolower( str_replace( '_', '-', (string) $wp_locale ) );
+	$locales = rotascore_lsw_locales();
+	foreach ( $locales as $locale ) {
+		if ( strtolower( $locale ) === $tag ) {
+			return $locale;
+		}
+	}
+	if ( 'pt-pt' === $tag || 'pt-pt-ao90' === $tag ) {
+		return 'pt-PT';
+	}
+	if ( 0 === strpos( $tag, 'zh-' ) ) {
+		return preg_match( '/^zh-(tw|hk|mo|hant)/', $tag ) ? 'zh-Hant' : 'zh';
+	}
+	if ( preg_match( '/^es-(mx|ar|co|cl|pe|ve|uy|gt|cr|ec|pr)/', $tag ) ) {
+		return 'es-419';
+	}
+	if ( 0 === strpos( $tag, 'nn' ) || 0 === strpos( $tag, 'no' ) ) {
+		return 'nb';
+	}
+	$primary = explode( '-', $tag )[0];
+	foreach ( $locales as $locale ) {
+		if ( strtolower( $locale ) === $primary ) {
+			return $locale;
+		}
+	}
+	return 'en';
+}
+
+/**
+ * Relative days of the fixtures widget.
+ *
+ * @return string[]
+ */
+function rotascore_lsw_days() {
+	return array( 'today', 'yesterday', 'tomorrow' );
+}
+
+/**
+ * Calendar date (YYYY-MM-DD) of a relative day in the site's time zone.
+ *
+ * @param string $day One of rotascore_lsw_days().
+ * @return string
+ */
+function rotascore_lsw_day_date( $day ) {
+	$offsets = array(
+		'yesterday' => '-1 day',
+		'today'     => 'now',
+		'tomorrow'  => '+1 day',
+	);
+	$offset  = isset( $offsets[ $day ] ) ? $offsets[ $day ] : 'now';
+	$date    = new DateTimeImmutable( 'now', wp_timezone() );
+	return $date->modify( $offset )->format( 'Y-m-d' );
+}
+
+/**
  * Space reserved per widget type before the widget reports its real height,
  * so the page does not jump when it loads.
  *
@@ -96,6 +158,7 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 			'rows'      => '',
 			'highlight' => '',
 			'logos'     => '1',
+			'day'       => 'today',
 		)
 	);
 
@@ -121,9 +184,9 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$lang = 'en';
 	}
 
-	// A pixel maximum width; empty or 100% means "fill the container".
+	// A pixel maximum width. Empty or "auto" fills the container, "full" says so explicitly.
 	$width = trim( (string) $atts['width'] );
-	if ( ! preg_match( '/^[1-9][0-9]{1,3}$/', $width ) ) {
+	if ( 'full' !== $width && ! preg_match( '/^[1-9][0-9]{1,3}$/', $width ) ) {
 		$width = '';
 	}
 
@@ -144,6 +207,21 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$date = '';
 	}
 
+	// The embed only knows absolute dates, so "yesterday"/"tomorrow" become a date when the
+	// page is rendered. An explicit date wins. Today stays unset so the widget keeps following
+	// the visitor's own today (and its live polling).
+	$day = sanitize_key( (string) $atts['day'] );
+	if ( ! in_array( $day, rotascore_lsw_days(), true ) ) {
+		$day = 'today';
+	}
+	if ( 'matches' === $type && '' === $date && 'today' !== $day ) {
+		$date = rotascore_lsw_day_date( $day );
+		// The date is a calendar day of the site, so read it in the site's zone too.
+		if ( '' === $tz && false !== strpos( wp_timezone_string(), '/' ) ) {
+			$tz = wp_timezone_string();
+		}
+	}
+
 	// The block passes real booleans, the shortcode strings.
 	$controls = ( false === $atts['controls'] || '0' === (string) $atts['controls'] ) ? '0' : '1';
 	$logos    = ( false === $atts['logos'] || '0' === (string) $atts['logos'] ) ? '0' : '1';
@@ -158,7 +236,7 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 		$highlight = '';
 	}
 
-	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos' );
+	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos', 'day' );
 }
 
 /**
@@ -189,7 +267,7 @@ function rotascore_lsw_render( $atts = array() ) {
 
 	if ( empty( $clean['ids'] ) ) {
 		if ( current_user_can( 'edit_posts' ) ) {
-			return '<p>' . esc_html__( 'Rotascore widget: please set a valid widget id. You can find it on rotascore.com/widgets.', 'rotascore-live-scores-widget' ) . '</p>';
+			return '<p>' . esc_html__( 'Rotascore widget: please choose a league or team in the widget settings.', 'rotascore-live-scores-widget' ) . '</p>';
 		}
 		return '';
 	}
@@ -229,7 +307,9 @@ function rotascore_lsw_render( $atts = array() ) {
 	if ( '0' === $clean['logos'] ) {
 		$attributes['data-logos'] = '0';
 	}
-	if ( '' !== $clean['width'] ) {
+	if ( 'full' === $clean['width'] ) {
+		$attributes['style'] = 'max-width:100%';
+	} elseif ( '' !== $clean['width'] ) {
 		$attributes['style'] = 'max-width:' . $clean['width'] . 'px';
 	}
 
@@ -249,7 +329,7 @@ function rotascore_lsw_render( $atts = array() ) {
 
 /**
  * Shortcode callback:
- * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1"]
+ * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1" day="today"]
  * and, for fixtures, leagues="id1,id2" instead of id.
  *
  * @param array|string $atts Shortcode attributes.
@@ -272,6 +352,7 @@ function rotascore_lsw_shortcode( $atts ) {
 				'rows'      => '',
 				'highlight' => '',
 				'logos'     => '1',
+				'day'       => 'today',
 			),
 			$atts,
 			'rotascore'
