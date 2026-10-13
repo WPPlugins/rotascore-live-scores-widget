@@ -1,0 +1,280 @@
+<?php
+/**
+ * Rendering and sanitizing of the Rotascore widget container.
+ *
+ * The container is a plain div; assets/loader.js (bundled with the plugin,
+ * WordPress.org does not allow loading remote JavaScript) turns it into the
+ * widget iframe from rotascore.com and adapts it to the page.
+ *
+ * @package Rotascore_Live_Scores_Widget
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Widget types, mirroring EMBED_TYPES in the Rotascore embed contract.
+ *
+ * @return string[]
+ */
+function rotascore_lsw_types() {
+	return array( 'standings', 'matches', 'team' );
+}
+
+/**
+ * Supported widget locales (the 53 Rotascore site locales).
+ *
+ * @return string[]
+ */
+function rotascore_lsw_locales() {
+	return array(
+		'ar', 'az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'fa', 'fi', 'fil', 'fr', 'he', 'hi',
+		'hr', 'hu', 'id', 'it', 'ja', 'ka', 'kk', 'km', 'kn', 'ko', 'lo', 'ms', 'my', 'nb', 'nl', 'pl', 'pt', 'pt-PT',
+		'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-Hant',
+	);
+}
+
+/**
+ * Space reserved per widget type before the widget reports its real height,
+ * so the page does not jump when it loads.
+ *
+ * @return array<string,int>
+ */
+function rotascore_lsw_default_heights() {
+	return array(
+		'standings' => 380,
+		'matches'   => 400,
+		'team'      => 360,
+	);
+}
+
+/**
+ * Sanitizes a comma separated id list against the embed contract: valid ids
+ * only, no duplicates, at most 10.
+ *
+ * @param string $value Raw list.
+ * @return string[]
+ */
+function rotascore_lsw_sanitize_ids( $value ) {
+	$ids = array();
+	foreach ( explode( ',', (string) $value ) as $part ) {
+		$part = trim( $part );
+		// Same rule as EMBED_ID_PATTERN in the embed contract: /^[A-Za-z0-9_-]{1,64}$/.
+		if ( preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $part ) && ! in_array( $part, $ids, true ) ) {
+			$ids[] = $part;
+		}
+		if ( count( $ids ) >= 10 ) {
+			break;
+		}
+	}
+	return $ids;
+}
+
+/**
+ * Sanitizes raw attributes against the embed contract. Invalid values fall
+ * back to safe defaults; a missing or invalid id yields an empty id list
+ * (nothing rendered).
+ *
+ * @param array $atts Raw attributes.
+ * @return array Clean attributes.
+ */
+function rotascore_lsw_sanitize_atts( $atts ) {
+	$atts = wp_parse_args(
+		(array) $atts,
+		array(
+			'type'      => 'standings',
+			'id'        => '',
+			'leagues'   => '',
+			'theme'     => 'auto',
+			'lang'      => 'en',
+			'width'     => '',
+			'height'    => '',
+			'tz'        => '',
+			'date'      => '',
+			'controls'  => '1',
+			'rows'      => '',
+			'highlight' => '',
+			'logos'     => '1',
+		)
+	);
+
+	$type = sanitize_key( (string) $atts['type'] );
+	if ( ! in_array( $type, rotascore_lsw_types(), true ) ) {
+		$type = 'standings';
+	}
+
+	// Matches take a league set; the single id of older shortcodes still works.
+	$ids = rotascore_lsw_sanitize_ids( '' !== trim( (string) $atts['leagues'] ) ? $atts['leagues'] : $atts['id'] );
+	if ( 'matches' !== $type ) {
+		$ids = array_slice( $ids, 0, 1 );
+	}
+
+	// Older shortcodes used theme="light" as the default; the new default follows the host page.
+	$theme = (string) $atts['theme'];
+	if ( ! in_array( $theme, array( 'auto', 'light', 'dark' ), true ) ) {
+		$theme = 'auto';
+	}
+
+	$lang = (string) $atts['lang'];
+	if ( ! in_array( $lang, rotascore_lsw_locales(), true ) ) {
+		$lang = 'en';
+	}
+
+	// A pixel maximum width; empty or 100% means "fill the container".
+	$width = trim( (string) $atts['width'] );
+	if ( ! preg_match( '/^[1-9][0-9]{1,3}$/', $width ) ) {
+		$width = '';
+	}
+
+	$heights = rotascore_lsw_default_heights();
+	$height  = absint( $atts['height'] );
+	if ( $height < 100 || $height > 5000 ) {
+		$height = $heights[ $type ];
+	}
+
+	// IANA zone names only (e.g. Europe/Istanbul); empty lets the visitor's own zone apply.
+	$tz = trim( (string) $atts['tz'] );
+	if ( ! preg_match( '#^[A-Za-z0-9_+/-]{1,64}$#', $tz ) ) {
+		$tz = '';
+	}
+
+	$date = trim( (string) $atts['date'] );
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+		$date = '';
+	}
+
+	// The block passes real booleans, the shortcode strings.
+	$controls = ( false === $atts['controls'] || '0' === (string) $atts['controls'] ) ? '0' : '1';
+	$logos    = ( false === $atts['logos'] || '0' === (string) $atts['logos'] ) ? '0' : '1';
+
+	$rows = absint( $atts['rows'] );
+	if ( $rows < 1 || $rows > 30 ) {
+		$rows = 0;
+	}
+
+	$highlight = trim( (string) $atts['highlight'] );
+	if ( ! preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $highlight ) ) {
+		$highlight = '';
+	}
+
+	return compact( 'type', 'ids', 'theme', 'lang', 'width', 'height', 'tz', 'date', 'controls', 'rows', 'highlight', 'logos' );
+}
+
+/**
+ * Localized iframe title per widget type.
+ *
+ * @param string $type Widget type.
+ * @return string
+ */
+function rotascore_lsw_title( $type ) {
+	switch ( $type ) {
+		case 'matches':
+			return __( 'Rotascore football fixtures and live scores widget', 'rotascore-live-scores-widget' );
+		case 'team':
+			return __( 'Rotascore football team widget', 'rotascore-live-scores-widget' );
+		default:
+			return __( 'Rotascore football standings widget', 'rotascore-live-scores-widget' );
+	}
+}
+
+/**
+ * Renders the widget container. Used by the shortcode and the block.
+ *
+ * @param array $atts Raw attributes.
+ * @return string HTML (escaped).
+ */
+function rotascore_lsw_render( $atts = array() ) {
+	$clean = rotascore_lsw_sanitize_atts( $atts );
+
+	if ( empty( $clean['ids'] ) ) {
+		if ( current_user_can( 'edit_posts' ) ) {
+			return '<p>' . esc_html__( 'Rotascore widget: please set a valid widget id. You can find it on rotascore.com/widgets.', 'rotascore-live-scores-widget' ) . '</p>';
+		}
+		return '';
+	}
+
+	wp_enqueue_script( 'rotascore-lsw-loader' );
+
+	$attributes = array(
+		'class'       => 'rotascore-widget',
+		'data-type'   => $clean['type'],
+		'data-locale' => $clean['lang'],
+		'data-title'  => rotascore_lsw_title( $clean['type'] ),
+		'data-height' => (string) $clean['height'],
+	);
+	if ( 'matches' === $clean['type'] ) {
+		$attributes['data-leagues'] = implode( ',', $clean['ids'] );
+	} else {
+		$attributes['data-id'] = $clean['ids'][0];
+	}
+	if ( 'auto' !== $clean['theme'] ) {
+		$attributes['data-theme'] = $clean['theme'];
+	}
+	if ( '' !== $clean['tz'] ) {
+		$attributes['data-tz'] = $clean['tz'];
+	}
+	if ( '' !== $clean['date'] ) {
+		$attributes['data-date'] = $clean['date'];
+	}
+	if ( '0' === $clean['controls'] ) {
+		$attributes['data-controls'] = '0';
+	}
+	if ( $clean['rows'] > 0 ) {
+		$attributes['data-rows'] = (string) $clean['rows'];
+	}
+	if ( '' !== $clean['highlight'] ) {
+		$attributes['data-highlight'] = $clean['highlight'];
+	}
+	if ( '0' === $clean['logos'] ) {
+		$attributes['data-logos'] = '0';
+	}
+	if ( '' !== $clean['width'] ) {
+		$attributes['style'] = 'max-width:' . $clean['width'] . 'px';
+	}
+
+	$html = '';
+	foreach ( $attributes as $name => $value ) {
+		$html .= sprintf( ' %1$s="%2$s"', $name, esc_attr( $value ) );
+	}
+
+	// Without JavaScript the visitor still gets a link to the same content.
+	return sprintf(
+		'<div%1$s><noscript><a href="%2$s">%3$s</a></noscript></div>',
+		$html,
+		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $clean['lang'] ),
+		esc_html( rotascore_lsw_title( $clean['type'] ) )
+	);
+}
+
+/**
+ * Shortcode callback:
+ * [rotascore type="standings" id="..." theme="auto" lang="en" width="480" height="600" tz="" controls="1" rows="10" highlight="" logos="1"]
+ * and, for fixtures, leagues="id1,id2" instead of id.
+ *
+ * @param array|string $atts Shortcode attributes.
+ * @return string
+ */
+function rotascore_lsw_shortcode( $atts ) {
+	return rotascore_lsw_render(
+		shortcode_atts(
+			array(
+				'type'      => 'standings',
+				'id'        => '',
+				'leagues'   => '',
+				'theme'     => 'auto',
+				'lang'      => 'en',
+				'width'     => '',
+				'height'    => '',
+				'tz'        => '',
+				'date'      => '',
+				'controls'  => '1',
+				'rows'      => '',
+				'highlight' => '',
+				'logos'     => '1',
+			),
+			$atts,
+			'rotascore'
+		)
+	);
+}

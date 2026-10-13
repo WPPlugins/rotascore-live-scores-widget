@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rotascore/widget",
+	"version": "1.1.0",
+	"title": "Rotascore Widget",
+	"category": "embed",
+	"icon": "awards",
+	"description": "Embed a free Rotascore football widget: standings, fixtures and live scores, or a team.",
+	"keywords": [ "football", "soccer", "live scores", "standings" ],
+	"textdomain": "rotascore-live-scores-widget",
+	"attributes": {
+		"type": { "type": "string", "default": "standings" },
+		"id": { "type": "string", "default": "" },
+		"leagues": { "type": "string", "default": "" },
+		"theme": { "type": "string", "default": "auto" },
+		"controls": { "type": "boolean", "default": true },
+		"rows": { "type": "number", "default": 0 },
+		"lang": { "type": "string", "default": "en" },
+		"height": { "type": "number", "default": 0 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "file:./editor.js"
+}
