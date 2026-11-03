@@ -44,7 +44,7 @@ msgstr ""
 msgid "Day (fixtures only)"
 msgstr ""
 
-#: includes/admin.php:116
+#: includes/admin.php:119
 msgid "Documentation and FAQ"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 msgid "Football standings, fixtures with live scores, or team matches."
 msgstr ""
 
-#: includes/admin.php:98
+#: includes/admin.php:112
 msgid "Free football widgets: league standings, fixtures with live scores, and team matches. No account and no API key. Choose a league or team below, check the preview, then copy the shortcode into any post, page or page builder. In the block editor you can also use the \"Rotascore\" blocks, which have the same options."
 msgstr ""
 
@@ -120,6 +120,10 @@ msgstr ""
 msgid "Match link or ID"
 msgstr ""
 
+#: includes/credit-notice.php:79
+msgid "No thanks"
+msgstr ""
+
 #. translators: %s: link to the Settings > Rotascore Widgets page.
 #: includes/widget.php:138
 msgid "Not sure about the ids? Pick your league or team by name in the %s; the shortcode it creates contains them."
@@ -127,10 +131,6 @@ msgstr ""
 
 #: assets/ui.js:327
 msgid "Nothing found."
-msgstr ""
-
-#: includes/admin.php:112
-msgid "Off by default. When on, a small link to rotascore.com is added below each widget. It is optional and helps support the free service."
 msgstr ""
 
 #: block/editor.js:83
@@ -197,7 +197,7 @@ msgstr ""
 msgid "Rotascore football top scorers widget"
 msgstr ""
 
-#: includes/admin.php:118
+#: includes/admin.php:121
 msgid "Rotascore widget builder"
 msgstr ""
 
@@ -209,7 +209,7 @@ msgstr ""
 msgid "Rotascore widget: choose a league, team or match in the block settings."
 msgstr ""
 
-#: includes/render.php:342
+#: includes/render.php:346
 msgid "Rotascore widget: please choose a league, team or match in the widget settings."
 msgstr ""
 
@@ -257,12 +257,16 @@ msgstr ""
 msgid "Shortcode generator"
 msgstr ""
 
-#: includes/admin.php:109
+#: includes/admin.php:105
 msgid "Show a small \"Rotascore\" link below widgets"
 msgstr ""
 
 #: assets/ui.js:595 includes/widget.php:173
 msgid "Show team logos"
+msgstr ""
+
+#: includes/credit-notice.php:78
+msgid "Show the Rotascore link"
 msgstr ""
 
 #: assets/ui.js:606
@@ -273,7 +277,11 @@ msgstr ""
 msgid "Single match"
 msgstr ""
 
-#: includes/admin.php:120
+#: includes/admin.php:98
+msgid "Support Rotascore"
+msgstr ""
+
+#: includes/admin.php:123
 msgid "Support: help@rotascore.com"
 msgstr ""
 
@@ -285,11 +293,15 @@ msgstr ""
 msgid "Team matches"
 msgstr ""
 
+#: includes/credit-notice.php:72
+msgid "Thanks for using the Rotascore Live Scores Widget! The widgets are free. If you like them, you can show a small \"Rotascore\" link below each widget. It helps keep the service free, and you can turn it off any time in Settings > Rotascore Widgets."
+msgstr ""
+
 #: assets/ui.js:323
 msgid "The Rotascore search is not reachable right now. Please try again in a moment."
 msgstr ""
 
-#: includes/admin.php:101
+#: includes/admin.php:115
 msgid "The generator needs JavaScript. Without it you can write the shortcode by hand, see the documentation."
 msgstr ""
 
@@ -307,6 +319,10 @@ msgstr ""
 
 #: block/editor.js:73
 msgid "The top scorers, assists and cards of a football league this season."
+msgstr ""
+
+#: includes/admin.php:99
+msgid "The widgets are free. If you tick the box below, a small \"Rotascore\" link is added under each widget. It helps keep the service free. You can turn it off any time."
 msgstr ""
 
 #: assets/ui.js:545 includes/widget.php:144
@@ -351,6 +367,10 @@ msgstr ""
 
 #: assets/ui.js:526 includes/widget.php:110
 msgid "Yesterday"
+msgstr ""
+
+#: includes/credit-notice.php:93
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: assets/admin.js:57

@@ -4,7 +4,7 @@ Tags: football, soccer, live score, livescore, standings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,7 +124,7 @@ The widget loads only when it comes near the visible screen (lazy loading), the 
 
 = Can I remove the Rotascore link or the branding in the widget? =
 
-The "Rotascore" link inside the widget is part of the free service and the plugin does not offer a way to hide it; please do not hide it with CSS either. Separately, you can add an optional small "Rotascore" link below the widgets with the checkbox on Settings > Rotascore Widgets. It is off by default and entirely your choice.
+The "Rotascore" link inside the widget is part of the free service and the plugin does not offer a way to hide it; please do not hide it with CSS either. Separately, you can add an optional small "Rotascore" link below the widgets with the checkbox on Settings > Rotascore Widgets. It is off by default and entirely your choice. About 3 days after installing, administrators see a single dismissible notice on the Dashboard, the Plugins screen and this settings page asking if you want to turn it on; "No thanks" or the X closes it permanently and it never comes back.
 
 = The widget is cut off or has too much empty space. =
 
@@ -150,6 +150,11 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 8. Cup group stages: group tabs and zone legend in the standings widget.
 
 == Changelog ==
+
+= 1.6.0 =
+* New: the "Show a small Rotascore link" option now sits at the top of Settings > Rotascore Widgets in a "Support Rotascore" box.
+* New: a one-time admin notice (administrators only, Dashboard, Plugins and the plugin's settings page only, shown 3 days after installing) asks if you want to turn the link on. "Show the Rotascore link" turns it on, "No thanks" or the X closes it for good. The link stays off unless you choose it.
+* New: the plugin's options are removed when the plugin is deleted.
 
 = 1.5.0 =
 * New: optional setting "Show a small "Rotascore" link below widgets" on Settings > Rotascore Widgets. Off by default; when on, a small plain link is printed below every widget (block, shortcode and classic widget).
@@ -191,6 +196,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 * First release: shortcode, Gutenberg block, standings, fixtures and team widgets, light and dark themes, 53 languages.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Adds a one-time, dismissible admin notice that asks if you want to show the optional "Rotascore" link. The link stays off unless you turn it on.
 
 = 1.5.0 =
 Adds an optional "Rotascore" link below widgets, off by default. Nothing changes on your site unless you turn it on.
