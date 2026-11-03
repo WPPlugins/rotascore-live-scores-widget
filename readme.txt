@@ -4,7 +4,7 @@ Tags: football, soccer, live score, livescore, standings
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,7 +67,7 @@ Search for "Rotascore" in the block inserter. The sidebar has every option, with
 
 This plugin embeds content from rotascore.com, a third-party service run by the plugin's authors.
 
-**1. The widget (visitors).** Each widget is an iframe loaded from `https://www.rotascore.com/{language}/embed/...`. A small script bundled inside this plugin (`assets/loader.js`; no remote JavaScript is loaded) creates the iframe and reads your page's colors and text size so the widget matches it. It sets no cookies. When a visitor's browser loads a page containing a widget, it connects to rotascore.com and sends the usual request data (such as IP address and user agent) to that service. The widget shows a "Rotascore" link inside the frame; the plugin does not remove or hide it.
+**1. The widget (visitors).** Each widget is an iframe loaded from `https://www.rotascore.com/{language}/embed/...`. A small script bundled inside this plugin (`assets/loader.js`; no remote JavaScript is loaded) creates the iframe and reads your page's colors and text size so the widget matches it. It sets no cookies. When a visitor's browser loads a page containing a widget, it connects to rotascore.com and sends the usual request data (such as IP address and user agent) to that service. The widget shows a "Rotascore" link inside the frame; the plugin does not remove or hide it. If you tick "Show a small "Rotascore" link below widgets" on Settings > Rotascore Widgets (off by default), the plugin also prints a plain link to rotascore.com below each widget in your page; it loads nothing and sends no data.
 
 **2. The league and team search (logged-in editors only).** When a logged-in user who can edit posts searches for a league or team in the block sidebar or on Settings > Rotascore Widgets, that editor's browser (not your server) sends the typed search text and the chosen language code to `https://www.rotascore.com/api/embed/search` (league and team search, and the popular leagues listed before you type) to list leagues and teams. No cookies are sent and nothing is stored; answers are only kept in memory while the page is open.
 
@@ -124,7 +124,7 @@ The widget loads only when it comes near the visible screen (lazy loading), the 
 
 = Can I remove the Rotascore link or the branding in the widget? =
 
-No. The widget shows a small "Rotascore" link as part of the free service, and the plugin does not offer a way to hide it. Please do not hide it with CSS either.
+The "Rotascore" link inside the widget is part of the free service and the plugin does not offer a way to hide it; please do not hide it with CSS either. Separately, you can add an optional small "Rotascore" link below the widgets with the checkbox on Settings > Rotascore Widgets. It is off by default and entirely your choice.
 
 = The widget is cut off or has too much empty space. =
 
@@ -150,6 +150,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 8. Cup group stages: group tabs and zone legend in the standings widget.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: optional setting "Show a small "Rotascore" link below widgets" on Settings > Rotascore Widgets. Off by default; when on, a small plain link is printed below every widget (block, shortcode and classic widget).
 
 = 1.4.1 =
 * Fix: `day="yesterday"` and `day="tomorrow"` are now worked out in the visitor's browser instead of when the page is built, so a page cache (WP Rocket, LiteSpeed, W3 Total Cache, Cloudflare) can no longer pin the fixtures widget to an old day.
@@ -188,6 +191,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 * First release: shortcode, Gutenberg block, standings, fixtures and team widgets, light and dark themes, 53 languages.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds an optional "Rotascore" link below widgets, off by default. Nothing changes on your site unless you turn it on.
 
 = 1.4.1 =
 Fixes yesterday/tomorrow fixtures on sites with a page cache, and widgets that are inserted after the page loads. Existing shortcodes and blocks keep working unchanged.

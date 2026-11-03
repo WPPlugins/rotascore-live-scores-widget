@@ -1,7 +1,7 @@
 <?php
 /**
- * Settings > Rotascore Widgets: a shortcode generator with live preview. The page stores
- * nothing; the generator itself is assets/admin.js on top of the shared assets/ui.js.
+ * Settings > Rotascore Widgets: a shortcode generator with live preview (assets/admin.js on top
+ * of the shared assets/ui.js) and one stored option, the opt-in "Rotascore" link below widgets.
  *
  * @package Rotascore_Live_Scores_Widget
  */
@@ -23,6 +23,32 @@ function rotascore_lsw_admin_menu() {
 	);
 }
 add_action( 'admin_menu', 'rotascore_lsw_admin_menu' );
+
+/**
+ * Registers the opt-in credit option (default off).
+ */
+function rotascore_lsw_register_settings() {
+	register_setting(
+		'rotascore_lsw_settings',
+		'rotascore_lsw_show_credit',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'rotascore_lsw_sanitize_show_credit',
+			'default'           => '0',
+		)
+	);
+}
+add_action( 'admin_init', 'rotascore_lsw_register_settings' );
+
+/**
+ * Stores the credit checkbox as "1" or "0".
+ *
+ * @param mixed $value Submitted value.
+ * @return string
+ */
+function rotascore_lsw_sanitize_show_credit( $value ) {
+	return empty( $value ) ? '0' : '1';
+}
 
 /**
  * Loads the generator only on its own page.
@@ -75,6 +101,17 @@ function rotascore_lsw_admin_page() {
 			<p><?php echo esc_html__( 'The generator needs JavaScript. Without it you can write the shortcode by hand, see the documentation.', 'rotascore-live-scores-widget' ); ?></p>
 		</noscript>
 		<div id="rotascore-lsw-admin-root"></div>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'rotascore_lsw_settings' ); ?>
+			<p>
+				<label for="rotascore-lsw-show-credit">
+					<input type="checkbox" id="rotascore-lsw-show-credit" name="rotascore_lsw_show_credit" value="1" <?php checked( rotascore_lsw_credit_enabled() ); ?> />
+					<?php echo esc_html__( 'Show a small "Rotascore" link below widgets', 'rotascore-live-scores-widget' ); ?>
+				</label>
+			</p>
+			<p class="description"><?php echo esc_html__( 'Off by default. When on, a small link to rotascore.com is added below each widget. It is optional and helps support the free service.', 'rotascore-live-scores-widget' ); ?></p>
+			<?php submit_button(); ?>
+		</form>
 		<p class="rotascore-lsw-links">
 			<a href="<?php echo esc_url( 'https://wordpress.org/plugins/rotascore-live-scores-widget/#faq' ); ?>" target="_blank" rel="noopener"><?php echo esc_html__( 'Documentation and FAQ', 'rotascore-live-scores-widget' ); ?></a>
 			&middot;

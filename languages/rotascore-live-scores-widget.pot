@@ -44,7 +44,7 @@ msgstr ""
 msgid "Day (fixtures only)"
 msgstr ""
 
-#: includes/admin.php:79
+#: includes/admin.php:116
 msgid "Documentation and FAQ"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 msgid "Football standings, fixtures with live scores, or team matches."
 msgstr ""
 
-#: includes/admin.php:72
+#: includes/admin.php:98
 msgid "Free football widgets: league standings, fixtures with live scores, and team matches. No account and no API key. Choose a league or team below, check the preview, then copy the shortcode into any post, page or page builder. In the block editor you can also use the \"Rotascore\" blocks, which have the same options."
 msgstr ""
 
@@ -129,6 +129,10 @@ msgstr ""
 msgid "Nothing found."
 msgstr ""
 
+#: includes/admin.php:112
+msgid "Off by default. When on, a small link to rotascore.com is added below each widget. It is optional and helps support the free service."
+msgstr ""
+
 #: block/editor.js:83
 msgid "One football match with its score, minute and events."
 msgstr ""
@@ -169,7 +173,7 @@ msgstr ""
 msgid "Rotascore Top Scorers"
 msgstr ""
 
-#: includes/admin.php:18 includes/admin.php:19 includes/admin.php:70
+#: includes/admin.php:18 includes/admin.php:19 includes/admin.php:96
 msgid "Rotascore Widgets"
 msgstr ""
 
@@ -193,7 +197,7 @@ msgstr ""
 msgid "Rotascore football top scorers widget"
 msgstr ""
 
-#: includes/admin.php:81
+#: includes/admin.php:118
 msgid "Rotascore widget builder"
 msgstr ""
 
@@ -205,7 +209,7 @@ msgstr ""
 msgid "Rotascore widget: choose a league, team or match in the block settings."
 msgstr ""
 
-#: includes/render.php:313
+#: includes/render.php:342
 msgid "Rotascore widget: please choose a league, team or match in the widget settings."
 msgstr ""
 
@@ -249,8 +253,12 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: includes/admin.php:56
+#: includes/admin.php:82
 msgid "Shortcode generator"
+msgstr ""
+
+#: includes/admin.php:109
+msgid "Show a small \"Rotascore\" link below widgets"
 msgstr ""
 
 #: assets/ui.js:595 includes/widget.php:173
@@ -265,7 +273,7 @@ msgstr ""
 msgid "Single match"
 msgstr ""
 
-#: includes/admin.php:83
+#: includes/admin.php:120
 msgid "Support: help@rotascore.com"
 msgstr ""
 
@@ -281,7 +289,7 @@ msgstr ""
 msgid "The Rotascore search is not reachable right now. Please try again in a moment."
 msgstr ""
 
-#: includes/admin.php:75
+#: includes/admin.php:101
 msgid "The generator needs JavaScript. Without it you can write the shortcode by hand, see the documentation."
 msgstr ""
 

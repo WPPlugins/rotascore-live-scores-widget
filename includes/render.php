@@ -300,6 +300,39 @@ function rotascore_lsw_title( $type ) {
 }
 
 /**
+ * Whether the site owner opted in to the small "Rotascore" link below widgets.
+ * Off unless the owner ticks it on Settings > Rotascore Widgets (WordPress.org
+ * guideline 10: no front-end credit without explicit opt-in).
+ *
+ * @return bool
+ */
+function rotascore_lsw_credit_enabled() {
+	return '1' === (string) get_option( 'rotascore_lsw_show_credit', '0' );
+}
+
+/**
+ * The opt-in credit: a brand-only link in the host page, after the widget. It
+ * inherits the theme colors; the plugin only knows ids, so it points at the
+ * Rotascore home of the widget language, or at /en when that language is not
+ * one of the site's indexed (hreflang) languages. Keep the list in sync with
+ * web/src/lib/seo/hreflang-locales.ts.
+ *
+ * @param string $lang Widget locale.
+ * @return string HTML (escaped); empty when the owner did not opt in.
+ */
+function rotascore_lsw_credit_html( $lang ) {
+	if ( ! rotascore_lsw_credit_enabled() ) {
+		return '';
+	}
+	$indexed = array( 'tr', 'ar', 'id', 'ms', 'en', 'es-419', 'es', 'pt', 'fr', 'de', 'it', 'fa', 'th', 'vi', 'bg', 'az', 'sw', 'pl', 'ro', 'bn', 'el', 'cs', 'sk' );
+	$target  = in_array( $lang, $indexed, true ) ? $lang : 'en';
+	return sprintf(
+		'<p class="rotascore-credit" style="margin:4px 0 0;font-size:12px;line-height:1.4;text-align:right"><a href="%1$s">Rotascore</a></p>',
+		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $target )
+	);
+}
+
+/**
  * Renders the widget container. Used by the shortcode and the block.
  *
  * @param array $atts Raw attributes.
@@ -371,10 +404,11 @@ function rotascore_lsw_render( $atts = array() ) {
 
 	// Without JavaScript the visitor still gets a link to the same content.
 	return sprintf(
-		'<div%1$s><noscript><a href="%2$s">%3$s</a></noscript></div>',
+		'<div%1$s><noscript><a href="%2$s">%3$s</a></noscript></div>%4$s',
 		$html,
 		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $clean['lang'] ),
-		esc_html( rotascore_lsw_title( $clean['type'] ) )
+		esc_html( rotascore_lsw_title( $clean['type'] ) ),
+		rotascore_lsw_credit_html( $clean['lang'] )
 	);
 }
 
