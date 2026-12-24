@@ -109,7 +109,7 @@ function rotascore_lsw_admin_page() {
 			</form>
 		</div>
 		<p>
-			<?php echo esc_html__( 'Free football widgets: league standings, fixtures with live scores, and team matches. No account and no API key. Choose a league or team below, check the preview, then copy the shortcode into any post, page or page builder. In the block editor you can also use the "Rotascore" blocks, which have the same options.', 'rotascore-live-scores-widget' ); ?>
+			<?php echo esc_html__( 'Free football widgets: league standings, fixtures with live scores, top scorers, single matches, team matches, player statistics tables, the transfer centre, live match analysis and share cards. No account and no API key. Choose a widget below, check the preview, then copy the shortcode into any post, page or page builder. In the block editor you can also use the "Rotascore" blocks, which have the same options.', 'rotascore-live-scores-widget' ); ?>
 		</p>
 		<noscript>
 			<p><?php echo esc_html__( 'The generator needs JavaScript. Without it you can write the shortcode by hand, see the documentation.', 'rotascore-live-scores-widget' ); ?></p>

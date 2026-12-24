@@ -3,7 +3,7 @@
  * Plugin Name:       Rotascore Live Scores Widget
  * Plugin URI:        https://www.rotascore.com/en/widgets
  * Description:       Embed free live football scores, standings and fixtures widgets from Rotascore with a block, a shortcode or a widget.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Rotascore
@@ -20,13 +20,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ROTASCORE_LSW_VERSION', '1.6.0' );
+define( 'ROTASCORE_LSW_VERSION', '1.7.0' );
 define( 'ROTASCORE_LSW_FILE', __FILE__ );
 define( 'ROTASCORE_LSW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ROTASCORE_LSW_URL', plugin_dir_url( __FILE__ ) );
 define( 'ROTASCORE_LSW_ORIGIN', 'https://www.rotascore.com' );
 
 require_once ROTASCORE_LSW_DIR . 'includes/render.php';
+require_once ROTASCORE_LSW_DIR . 'includes/players.php';
+require_once ROTASCORE_LSW_DIR . 'includes/xtypes.php';
 require_once ROTASCORE_LSW_DIR . 'includes/admin.php';
 require_once ROTASCORE_LSW_DIR . 'includes/credit-notice.php';
 require_once ROTASCORE_LSW_DIR . 'includes/widget.php';
@@ -76,7 +78,7 @@ function rotascore_lsw_init() {
 	register_block_type(
 		ROTASCORE_LSW_DIR . 'block',
 		array(
-			'render_callback' => 'rotascore_lsw_render',
+			'render_callback' => 'rotascore_lsw_render_block',
 		)
 	);
 }

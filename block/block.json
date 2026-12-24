@@ -2,12 +2,12 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "rotascore/widget",
-	"version": "1.6.0",
+	"version": "1.7.0",
 	"title": "Rotascore Widget",
 	"category": "embed",
 	"icon": "awards",
-	"description": "Embed a free Rotascore football widget: standings, fixtures and live scores, or a team.",
-	"keywords": [ "football", "soccer", "live score", "standings", "fixtures" ],
+	"description": "Embed a free Rotascore football widget: standings, fixtures and live scores, a team, a player statistics table, the transfer centre or a live match analysis.",
+	"keywords": [ "football", "soccer", "live score", "standings", "fixtures", "transfers", "players" ],
 	"textdomain": "rotascore-live-scores-widget",
 	"attributes": {
 		"type": { "type": "string", "default": "standings" },
@@ -25,7 +25,8 @@
 		"day": { "type": "string", "default": "today" },
 		"tz": { "type": "string", "default": "" },
 		"date": { "type": "string", "default": "" },
-		"names": { "type": "object", "default": {} }
+		"names": { "type": "object", "default": {} },
+		"x": { "type": "object", "default": {} }
 	},
 	"supports": { "html": false, "align": [ "wide", "full" ] },
 	"editorScript": "file:./editor.js",

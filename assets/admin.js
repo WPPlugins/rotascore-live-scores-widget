@@ -27,6 +27,7 @@
 					next.id = '';
 					next.leagues = '';
 					next.highlight = '';
+					next.x = {};
 				}
 				return next;
 			} );

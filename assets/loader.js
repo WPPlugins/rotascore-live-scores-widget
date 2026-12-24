@@ -49,7 +49,32 @@
 		scorers: 380,
 		match: 420,
 		team: 360,
+		players: 420,
+		compare: 420,
+		analysis: 420,
+		transfers: 400,
+		card: 320,
 	};
+	/* Types whose options travel as plain query parameters (no id in the path). */
+	var XTYPES = { players: 1, compare: 1, analysis: 1, transfers: 1, card: 1 };
+	/* Attributes the loader owns or works out itself; never passed on. */
+	var OWN = {
+		type: 1,
+		theme: 1,
+		locale: 1,
+		tz: 1,
+		accent: 1,
+		font: 1,
+		title: 1,
+		height: 1,
+		host: 1,
+		bg: 1,
+		fg: 1,
+		fs: 1,
+		ff: 1,
+		"rotascore-ready": 1,
+	};
+	var OPTION = /^[a-z][a-z0-9-]{0,23}$/;
 	var FONTS = {
 		"helvetica neue": "helvetica",
 		helvetica: "helvetica",
@@ -267,6 +292,25 @@
 		return v === null ? "" : String(v).trim();
 	}
 
+	/* A newer type's own options: its data-* attributes, name and length checked.
+	   The widget validates every value again; this only keeps the URL sane. */
+	function options(el) {
+		var out = [];
+		var total = 0;
+		for (var i = 0; i < el.attributes.length && out.length < 24; i++) {
+			var a = el.attributes[i];
+			if (a.name.indexOf("data-") !== 0) continue;
+			var name = a.name.slice(5);
+			var value = String(a.value).trim();
+			if (OWN[name] || !OPTION.test(name)) continue;
+			if (!value || value.length > 600) continue;
+			total += value.length;
+			if (total > 1200) break;
+			out.push([name, value]);
+		}
+		return out;
+	}
+
 	function srcFor(w, snap) {
 		var q = [];
 		function put(k, v) {
@@ -274,7 +318,11 @@
 				q.push(k + "=" + encodeURIComponent(v));
 		}
 		var path = "/" + w.locale + "/embed/" + w.type;
-		if (w.type === "matches") put("leagues", w.leagues.join(","));
+		if (w.x) {
+			w.x.forEach(function (pair) {
+				put(pair[0], pair[1]);
+			});
+		} else if (w.type === "matches") put("leagues", w.leagues.join(","));
 		else path += "/" + encodeURIComponent(w.id);
 		put("theme", w.theme);
 		if (w.theme === "auto") {
@@ -286,6 +334,7 @@
 		put("fs", snap.fs);
 		put("ff", snap.ff);
 		put("tz", w.tz);
+		if (w.x) return ORIGIN + path + "?" + q.join("&");
 		put("date", w.date);
 		if (w.controls === "0") put("controls", "0");
 		put("rows", w.rows);
@@ -299,7 +348,8 @@
 	function setup(el) {
 		if (el.getAttribute("data-rotascore-ready")) return;
 		var type = attr(el, "type");
-		if (!TYPES[type]) return;
+		var x = XTYPES[type] ? options(el) : null;
+		if (!TYPES[type] && !(x && x.length)) return;
 		var leagues = attr(el, "leagues")
 			.split(",")
 			.map(function (s) {
@@ -310,7 +360,8 @@
 			})
 			.slice(0, 10);
 		var id = attr(el, "id") || leagues[0] || "";
-		if (type === "matches" ? !leagues.length && !id : !ID.test(id)) return;
+		if (x) id = "";
+		else if (type === "matches" ? !leagues.length && !id : !ID.test(id)) return;
 		if (type === "matches" && !leagues.length) leagues = [id];
 		el.setAttribute("data-rotascore-ready", "1");
 		var accent = attr(el, "accent");
@@ -324,6 +375,7 @@
 		var w = {
 			el: el,
 			type: type,
+			x: x,
 			id: id,
 			leagues: leagues,
 			locale: localeFor(attr(el, "locale") || document.documentElement.lang),
@@ -419,7 +471,8 @@
 			if (attached(w.el)) continue;
 			widgets.splice(i, 1);
 			if (w.io) w.io.disconnect();
-			if (w.frame && w.frame.parentNode) w.frame.parentNode.removeChild(w.frame);
+			if (w.frame && w.frame.parentNode)
+				w.frame.parentNode.removeChild(w.frame);
 			if (w.sk && w.sk.parentNode) w.sk.parentNode.removeChild(w.sk);
 			w.el.style.minHeight = "";
 			w.el.removeAttribute("data-rotascore-ready");

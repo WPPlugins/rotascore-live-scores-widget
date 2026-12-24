@@ -36,10 +36,47 @@
 		controls: true,
 		day: 'today',
 		names: {},
+		x: {},
 	};
 
 	const MIN_HEIGHT = { standings: 380, scorers: 380, matches: 400, match: 420, team: 360 };
 	const TYPES = [ 'standings', 'scorers', 'matches', 'match', 'team' ];
+
+	/**
+	 * The newer types have no single id: each keeps its options in `attrs.x` under the names
+	 * the widget reads (the same names as the shortcode attributes). `needs` lists the options
+	 * of which one must be set; includes/xtypes.php validates the same shapes on the server.
+	 */
+	const ID_PATTERN = /^[a-z0-9]{12,22}$/;
+	const XTYPES = {
+		players: { height: 420, options: [ 'nat', 'in', 'leagues', 'season', 'cols', 'sort', 'dir', 'rows', 'played', 'rel', 'cite' ], needs: [ 'nat', 'in', 'leagues' ] },
+		transfers: { height: 480, options: [ 'team', 'league', 'season', 'window', 'kinds', 'rumours', 'rows', 'rel', 'cite' ], needs: [] },
+		analysis: { height: 420, options: [ 'match', 'modules', 'rel', 'cite' ], needs: [ 'match' ] },
+		card: { height: 320, options: [ 'kind', 'entity', 'other', 'format', 'league', 'season', 'rel', 'cite' ], needs: [ 'entity' ] },
+	};
+
+	function isX( type ) {
+		return Object.prototype.hasOwnProperty.call( XTYPES, type );
+	}
+
+	/** The options of a newer type that are set, in a stable order, as [ name, value ] pairs. */
+	function xOptions( attrs ) {
+		const x = attrs.x || {};
+		const pairs = [];
+		XTYPES[ attrs.type ].options.forEach( ( name ) => {
+			let value = typeof x[ name ] === 'string' ? x[ name ].trim() : '';
+			if ( name === 'other' && x.kind !== 'compare' ) {
+				value = '';
+			}
+			if ( name === 'match' || ( name === 'entity' && x.kind !== 'player' && x.kind !== 'compare' ) ) {
+				value = ID_PATTERN.test( matchId( value ) ) ? matchId( value ) : '';
+			}
+			if ( value !== '' && value.length <= 600 && ! /["\[\]<>]/.test( value ) ) {
+				pairs.push( [ name, value ] );
+			}
+		} );
+		return pairs;
+	}
 
 	function noMargin( props ) {
 		return Object.assign( { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }, props );
@@ -78,6 +115,23 @@
 
 	/** True when the widget has what it needs to render. */
 	function isConfigured( attrs ) {
+		if ( isX( attrs.type ) ) {
+			const set = xOptions( attrs ).map( ( pair ) => pair[ 0 ] );
+			const needs = XTYPES[ attrs.type ].needs;
+			// A card is one kind of one entity. A player card also needs its league and season;
+			// a comparison card needs those and a second, different player.
+			if ( attrs.type === 'card' ) {
+				const cx = attrs.x || {};
+				const seasonal = cx.kind === 'player' || cx.kind === 'compare';
+				if ( set.indexOf( 'kind' ) === -1 || ( seasonal && ( set.indexOf( 'league' ) === -1 || set.indexOf( 'season' ) === -1 ) ) ) {
+					return false;
+				}
+				if ( cx.kind === 'compare' && ( set.indexOf( 'other' ) === -1 || cx.other === cx.entity ) ) {
+					return false;
+				}
+			}
+			return ! needs.length || needs.some( ( name ) => set.indexOf( name ) !== -1 );
+		}
 		if ( attrs.type === 'matches' ) {
 			return leagueIds( attrs ).length > 0;
 		}
@@ -92,6 +146,19 @@
 	 * loader additionally reads the host page's colors; the preview uses the editor's mode.
 	 */
 	function buildSrc( attrs, hostTheme ) {
+		if ( isX( attrs.type ) ) {
+			const xLocale = LOCALES.some( ( item ) => item[ 0 ] === attrs.lang ) ? attrs.lang : 'en';
+			const xTheme = attrs.theme === 'light' || attrs.theme === 'dark' ? attrs.theme : 'auto';
+			const parts = xOptions( attrs ).map( ( pair ) => pair[ 0 ] + '=' + encodeURIComponent( pair[ 1 ] ) );
+			parts.push( 'theme=' + xTheme );
+			if ( xTheme === 'auto' ) {
+				parts.push( 'host=' + ( hostTheme === 'dark' ? 'dark' : 'light' ) );
+			}
+			if ( attrs.logos === false ) {
+				parts.push( 'logos=0' );
+			}
+			return ORIGIN + '/' + xLocale + '/embed/' + attrs.type + '?' + parts.join( '&' );
+		}
 		const type = TYPES.indexOf( attrs.type ) === -1 ? 'standings' : attrs.type;
 		const locale = LOCALES.some( ( item ) => item[ 0 ] === attrs.lang ) ? attrs.lang : 'en';
 		const query = [];
@@ -139,6 +206,25 @@
 	/** The shortcode for the current settings, leaving out everything that is at its default. */
 	function buildShortcode( attrs ) {
 		const parts = [ 'type="' + attrs.type + '"' ];
+		if ( isX( attrs.type ) ) {
+			xOptions( attrs ).forEach( ( pair ) => parts.push( pair[ 0 ] + '="' + pair[ 1 ] + '"' ) );
+			if ( attrs.theme && attrs.theme !== 'auto' ) {
+				parts.push( 'theme="' + attrs.theme + '"' );
+			}
+			if ( attrs.lang && attrs.lang !== 'en' ) {
+				parts.push( 'lang="' + attrs.lang + '"' );
+			}
+			if ( attrs.width ) {
+				parts.push( 'width="' + attrs.width + '"' );
+			}
+			if ( attrs.logos === false ) {
+				parts.push( 'logos="0"' );
+			}
+			if ( attrs.height > 0 ) {
+				parts.push( 'height="' + attrs.height + '"' );
+			}
+			return '[rotascore ' + parts.join( ' ' ) + ']';
+		}
 		if ( attrs.type === 'matches' ) {
 			parts.push( 'leagues="' + leagueIds( attrs ).join( ',' ) + '"' );
 		} else {
@@ -218,8 +304,8 @@
 			return Promise.resolve( searchCache[ key ] );
 		}
 		// One public endpoint for all pickers; popular leagues are the league search without q.
-		let url = ORIGIN + '/api/embed/search?kind=' + ( kind === 'teams' ? 'team' : 'league' );
-		if ( kind === 'teams' || query.length >= 2 ) {
+		let url = kind === 'players' ? ORIGIN + '/api/embed/x/search?kind=player' : ORIGIN + '/api/embed/search?kind=' + ( kind === 'teams' ? 'team' : 'league' );
+		if ( kind !== 'leagues' || query.length >= 2 ) {
 			url += '&q=' + encodeURIComponent( query );
 		}
 		url += '&locale=' + encodeURIComponent( locale );
@@ -258,7 +344,7 @@
 		const names = props.names || {};
 
 		useEffect( () => {
-			if ( kind === 'teams' && debounced.length < 2 ) {
+			if ( kind !== 'leagues' && debounced.length < 2 ) {
 				setState( { items: [], loading: false, error: false } );
 				return undefined;
 			}
@@ -321,8 +407,8 @@
 			hint = el( 'p', { className: 'rotascore-lsw-hint' }, el( Spinner ), ' ', __( 'Searching…', 'rotascore-live-scores-widget' ) );
 		} else if ( state.error ) {
 			hint = el( 'p', { className: 'rotascore-lsw-hint' }, __( 'The Rotascore search is not reachable right now. Please try again in a moment.', 'rotascore-live-scores-widget' ) );
-		} else if ( kind === 'teams' && debounced.length < 2 ) {
-			hint = el( 'p', { className: 'rotascore-lsw-hint' }, __( 'Type at least 2 letters of the team name.', 'rotascore-live-scores-widget' ) );
+		} else if ( kind !== 'leagues' && debounced.length < 2 ) {
+			hint = el( 'p', { className: 'rotascore-lsw-hint' }, kind === 'players' ? __( 'Type at least 2 letters of the player name.', 'rotascore-live-scores-widget' ) : __( 'Type at least 2 letters of the team name.', 'rotascore-live-scores-widget' ) );
 		} else if ( ! state.items.length && debounced.length >= 2 ) {
 			hint = el( 'p', { className: 'rotascore-lsw-hint' }, __( 'Nothing found.', 'rotascore-live-scores-widget' ) );
 		}
@@ -386,7 +472,7 @@
 		const src = useDebounced( isConfigured( attrs ) ? buildSrc( attrs, props.hostTheme ) : '', 500 );
 		const frame = useRef( null );
 		const [ height, setHeight ] = useState( 0 );
-		const reserved = attrs.height > 0 ? attrs.height : MIN_HEIGHT[ attrs.type ] || 380;
+		const reserved = attrs.height > 0 ? attrs.height : ( isX( attrs.type ) ? XTYPES[ attrs.type ].height : MIN_HEIGHT[ attrs.type ] ) || 380;
 
 		useEffect( () => {
 			const view = ( frame.current && frame.current.ownerDocument.defaultView ) || window;
@@ -430,6 +516,253 @@
 		);
 	}
 
+	const countryCache = {};
+
+	/** The countries of the players table, from the public catalogue of rotascore.com. */
+	function useCountries( locale, enabled ) {
+		const [ list, setList ] = useState( countryCache[ locale ] || [] );
+		useEffect( () => {
+			if ( ! enabled ) {
+				return undefined;
+			}
+			if ( countryCache[ locale ] ) {
+				setList( countryCache[ locale ] );
+				return undefined;
+			}
+			const controller = new AbortController();
+			fetch( ORIGIN + '/api/embed/x/players/options?locale=' + encodeURIComponent( locale ), { credentials: 'omit', signal: controller.signal, headers: { Accept: 'application/json' } } )
+				.then( ( response ) => ( response.ok ? response.json() : { countries: [] } ) )
+				.then( ( body ) => {
+					const rows = [];
+					( ( body && body.countries ) || [] ).forEach( ( item ) => {
+						if ( item && typeof item.id === 'string' && ID_PATTERN.test( item.id ) && typeof item.name === 'string' && rows.length < 300 ) {
+							rows.push( { value: item.id, label: item.name.slice( 0, 80 ) } );
+						}
+					} );
+					countryCache[ locale ] = rows;
+					setList( rows );
+				} )
+				.catch( () => {} );
+			return () => controller.abort();
+		}, [ locale, enabled ] );
+		return list;
+	}
+
+	function listHas( value, item ) {
+		return String( value || '' ).split( ',' ).indexOf( item ) !== -1;
+	}
+
+	/** Adds or removes one item of a comma separated option, keeping the order of `all`. */
+	function listToggle( value, item, on, all ) {
+		return all.filter( ( name ) => ( name === item ? on : listHas( value, name ) ) ).join( ',' );
+	}
+
+	/** The options of the newer types (players, transfers, analysis, card). */
+	function XFields( props ) {
+		const attrs = props.attrs;
+		const type = attrs.type;
+		const x = attrs.x || {};
+		const names = attrs.names || {};
+		const put = ( patch, nextNames ) => props.set( Object.assign( { x: Object.assign( {}, x, patch ) }, nextNames ? { names: nextNames } : {} ) );
+		const countries = useCountries( attrs.lang, type === 'players' );
+		const any = { value: '', label: __( 'Any', 'rotascore-live-scores-widget' ) };
+		const fields = [];
+		const select = ( name, label, options, help ) => el( SelectControl, noMargin( { key: name, label, help, value: x[ name ] || '', options, onChange: ( value ) => put( { [ name ]: value } ) } ) );
+		const toggle = ( key, label, checked, onChange, help ) => el( ToggleControl, noMargin( { key, label, help, checked, onChange } ) );
+		const season = el( TextControl, noMargin( {
+			key: 'season',
+			label: __( 'Season', 'rotascore-live-scores-widget' ),
+			help: __( 'For example 2026-2027. Empty shows the current season.', 'rotascore-live-scores-widget' ),
+			value: x.season || '',
+			onChange: ( value ) => put( { season: value.trim() } ),
+		} ) );
+
+		if ( type === 'players' ) {
+			fields.push(
+				select( 'nat', __( 'Nationality of the players', 'rotascore-live-scores-widget' ), [ any ].concat( countries ) ),
+				el( EntityPicker, {
+					key: 'x-leagues',
+					kind: 'leagues',
+					multiple: true,
+					max: 10,
+					label: __( 'Leagues (up to 10)', 'rotascore-live-scores-widget' ),
+					searchLabel: __( 'Search leagues', 'rotascore-live-scores-widget' ),
+					placeholder: __( 'Search a league, for example Premier League', 'rotascore-live-scores-widget' ),
+					locale: attrs.lang,
+					value: splitIds( x.leagues ),
+					names,
+					onChange: ( ids, nextNames ) => put( { leagues: ids.join( ',' ) }, nextNames ),
+				} ),
+				season,
+				select( 'sort', __( 'Sort by', 'rotascore-live-scores-widget' ), [
+					{ value: '', label: __( 'Goals', 'rotascore-live-scores-widget' ) },
+					{ value: 'assists', label: __( 'Assists', 'rotascore-live-scores-widget' ) },
+					{ value: 'apps', label: __( 'Appearances', 'rotascore-live-scores-widget' ) },
+					{ value: 'min', label: __( 'Minutes', 'rotascore-live-scores-widget' ) },
+					{ value: 'rating', label: __( 'Rating', 'rotascore-live-scores-widget' ) },
+					{ value: 'name', label: __( 'Name', 'rotascore-live-scores-widget' ) },
+				] ),
+				select( 'rows', __( 'Rows', 'rotascore-live-scores-widget' ), [ { value: '', label: '20' }, { value: '5', label: '5' }, { value: '10', label: '10' }, { value: '50', label: '50' } ] ),
+				toggle( 'played', __( 'Only players who have played', 'rotascore-live-scores-widget' ), x.played === '1', ( value ) => put( { played: value ? '1' : '' } ) )
+			);
+		} else if ( type === 'transfers' ) {
+			const kinds = [ 'free', 'loan', 'permanent', 'return' ];
+			const kindLabels = {
+				free: __( 'Free transfers', 'rotascore-live-scores-widget' ),
+				loan: __( 'Loans', 'rotascore-live-scores-widget' ),
+				permanent: __( 'Permanent transfers', 'rotascore-live-scores-widget' ),
+				return: __( 'Loan returns', 'rotascore-live-scores-widget' ),
+			};
+			fields.push(
+				el( EntityPicker, {
+					key: 'x-team',
+					kind: 'teams',
+					multiple: false,
+					label: __( 'Team (optional)', 'rotascore-live-scores-widget' ),
+					searchLabel: __( 'Search teams', 'rotascore-live-scores-widget' ),
+					placeholder: __( 'Search a team, for example Arsenal', 'rotascore-live-scores-widget' ),
+					locale: attrs.lang,
+					value: x.team ? [ x.team ] : [],
+					names,
+					onChange: ( ids, nextNames ) => put( { team: ids[ 0 ] || '' }, nextNames ),
+				} ),
+				el( EntityPicker, {
+					key: 'x-league',
+					kind: 'leagues',
+					multiple: false,
+					label: __( 'League (optional)', 'rotascore-live-scores-widget' ),
+					searchLabel: __( 'Search leagues', 'rotascore-live-scores-widget' ),
+					placeholder: __( 'Search a league, for example Premier League', 'rotascore-live-scores-widget' ),
+					locale: attrs.lang,
+					value: x.league ? [ x.league ] : [],
+					names,
+					onChange: ( ids, nextNames ) => put( { league: ids[ 0 ] || '' }, nextNames ),
+				} ),
+				season,
+				select( 'window', __( 'Transfer window', 'rotascore-live-scores-widget' ), [
+					any,
+					{ value: 'summer', label: __( 'Summer', 'rotascore-live-scores-widget' ) },
+					{ value: 'winter', label: __( 'Winter', 'rotascore-live-scores-widget' ) },
+				] )
+			);
+			kinds.forEach( ( kind ) => fields.push( toggle( 'kind-' + kind, kindLabels[ kind ], listHas( x.kinds, kind ), ( value ) => put( { kinds: listToggle( x.kinds, kind, value, kinds ) } ) ) ) );
+			fields.push(
+				toggle( 'rumours', __( 'Show rumours instead of confirmed transfers', 'rotascore-live-scores-widget' ), x.rumours === '1', ( value ) => put( { rumours: value ? '1' : '' } ), __( 'Rumours are always shown separately and marked as rumours.', 'rotascore-live-scores-widget' ) ),
+				select( 'rows', __( 'Rows', 'rotascore-live-scores-widget' ), [ { value: '', label: '5' }, { value: '10', label: '10' }, { value: '20', label: '20' } ] )
+			);
+		} else if ( type === 'card' ) {
+			fields.push( el( SelectControl, noMargin( {
+				key: 'kind',
+				label: __( 'Card', 'rotascore-live-scores-widget' ),
+				value: x.kind || '',
+				options: [
+					{ value: '', label: __( 'Choose a card', 'rotascore-live-scores-widget' ) },
+					{ value: 'match', label: __( 'Match result', 'rotascore-live-scores-widget' ) },
+					{ value: 'match-stats', label: __( 'Match statistics', 'rotascore-live-scores-widget' ) },
+					{ value: 'player', label: __( 'Player season', 'rotascore-live-scores-widget' ) },
+					{ value: 'compare', label: __( 'Two players compared', 'rotascore-live-scores-widget' ) },
+				],
+				// A match and a player are different kinds of id.
+				onChange: ( value ) => put( { kind: value, entity: '', other: '', league: '', season: '' } ),
+			} ) ) );
+			if ( x.kind === 'player' || x.kind === 'compare' ) {
+				fields.push(
+					el( EntityPicker, {
+						key: 'x-player',
+						kind: 'players',
+						multiple: false,
+						label: __( 'Player', 'rotascore-live-scores-widget' ),
+						searchLabel: __( 'Search players', 'rotascore-live-scores-widget' ),
+						placeholder: __( 'Search a player by name', 'rotascore-live-scores-widget' ),
+						locale: attrs.lang,
+						value: x.entity ? [ x.entity ] : [],
+						names,
+						onChange: ( ids, nextNames ) => put( { entity: ids[ 0 ] || '' }, nextNames ),
+					} ),
+					x.kind === 'compare'
+						? el( EntityPicker, {
+							key: 'x-other',
+							kind: 'players',
+							multiple: false,
+							label: __( 'Second player (a different one)', 'rotascore-live-scores-widget' ),
+							searchLabel: __( 'Search players', 'rotascore-live-scores-widget' ),
+							placeholder: __( 'Search a player by name', 'rotascore-live-scores-widget' ),
+							locale: attrs.lang,
+							value: x.other ? [ x.other ] : [],
+							names,
+							// The same player twice is not a comparison.
+							onChange: ( ids, nextNames ) => put( { other: ids[ 0 ] && ids[ 0 ] !== x.entity ? ids[ 0 ] : '' }, nextNames ),
+						} )
+						: null,
+					el( EntityPicker, {
+						key: 'x-card-league',
+						kind: 'leagues',
+						multiple: false,
+						label: __( 'League', 'rotascore-live-scores-widget' ),
+						searchLabel: __( 'Search leagues', 'rotascore-live-scores-widget' ),
+						placeholder: __( 'Search a league, for example Premier League', 'rotascore-live-scores-widget' ),
+						locale: attrs.lang,
+						value: x.league ? [ x.league ] : [],
+						names,
+						onChange: ( ids, nextNames ) => put( { league: ids[ 0 ] || '' }, nextNames ),
+					} ),
+					el( TextControl, noMargin( {
+						key: 'card-season',
+						label: __( 'Season', 'rotascore-live-scores-widget' ),
+						help: __( 'For example 2026-2027.', 'rotascore-live-scores-widget' ),
+						value: x.season || '',
+						onChange: ( value ) => put( { season: value.trim() } ),
+					} ) )
+				);
+			} else if ( x.kind ) {
+				fields.push( el( TextControl, noMargin( {
+					key: 'card-match',
+					label: __( 'Match link or ID', 'rotascore-live-scores-widget' ),
+					help: __( 'Open the match on Rotascore and paste its address here.', 'rotascore-live-scores-widget' ),
+					value: x.entity || '',
+					onChange: ( value ) => put( { entity: value.trim() } ),
+				} ) ) );
+			}
+			fields.push( select( 'format', __( 'Shape', 'rotascore-live-scores-widget' ), [
+				{ value: '', label: __( 'Landscape', 'rotascore-live-scores-widget' ) },
+				{ value: 'square', label: __( 'Square', 'rotascore-live-scores-widget' ) },
+				{ value: 'portrait', label: __( 'Portrait', 'rotascore-live-scores-widget' ) },
+			] ) );
+		} else {
+			const modules = [ 'score', 'momentum', 'xg', 'shots', 'stats' ];
+			const moduleLabels = {
+				score: __( 'Score', 'rotascore-live-scores-widget' ),
+				momentum: __( 'Attack momentum', 'rotascore-live-scores-widget' ),
+				xg: __( 'Expected goals (xG)', 'rotascore-live-scores-widget' ),
+				shots: __( 'Shot map', 'rotascore-live-scores-widget' ),
+				stats: __( 'Statistics', 'rotascore-live-scores-widget' ),
+			};
+			fields.push( el( TextControl, noMargin( {
+				key: 'match',
+				label: __( 'Match link or ID', 'rotascore-live-scores-widget' ),
+				help: __( 'Open the match on Rotascore and paste its address here.', 'rotascore-live-scores-widget' ),
+				value: x.match || '',
+				onChange: ( value ) => put( { match: value.trim() } ),
+			} ) ) );
+			// No module chosen means all of them, so an empty list shows every switch on.
+			modules.forEach( ( name ) => fields.push( toggle( 'module-' + name, moduleLabels[ name ], ! x.modules || listHas( x.modules, name ), ( value ) => {
+				const next = listToggle( x.modules || modules.join( ',' ), name, value, modules );
+				put( { modules: next === modules.join( ',' ) ? '' : next } );
+			} ) ) );
+		}
+
+		fields.push(
+			select( 'rel', __( 'Source link', 'rotascore-live-scores-widget' ), [
+				{ value: '', label: __( 'Normal link', 'rotascore-live-scores-widget' ) },
+				{ value: 'nofollow', label: 'nofollow' },
+				{ value: 'sponsored', label: 'sponsored' },
+				{ value: 'ugc', label: 'ugc' },
+			], __( 'The widget always names Rotascore as its source. You choose how the link is marked.', 'rotascore-live-scores-widget' ) ),
+			toggle( 'cite', __( 'Show a "cite" button', 'rotascore-live-scores-widget' ), x.cite === '1', ( value ) => put( { cite: value ? '1' : '' } ) )
+		);
+		return el( wp.element.Fragment, null, fields );
+	}
+
 	/** Every option of the widget. Used inside the block sidebar and on the admin page. */
 	function WidgetFields( props ) {
 		const attrs = props.attrs;
@@ -460,11 +793,18 @@
 						{ value: 'matches', label: __( 'Fixtures and live scores', 'rotascore-live-scores-widget' ) },
 						{ value: 'match', label: __( 'Single match', 'rotascore-live-scores-widget' ) },
 						{ value: 'team', label: __( 'Team matches', 'rotascore-live-scores-widget' ) },
+						{ value: 'players', label: __( 'Player statistics table', 'rotascore-live-scores-widget' ) },
+						{ value: 'transfers', label: __( 'Transfer centre', 'rotascore-live-scores-widget' ) },
+						{ value: 'analysis', label: __( 'Live match analysis', 'rotascore-live-scores-widget' ) },
+						{ value: 'card', label: __( 'Share card', 'rotascore-live-scores-widget' ) },
 					],
-					onChange: ( value ) => set( { type: value } ),
+					// The options of the newer types belong to one type.
+					onChange: ( value ) => set( { type: value, x: {} } ),
 				} )
 			),
-			type === 'matches'
+			isX( type )
+				? el( XFields, { key: 'x-' + type, attrs, set } )
+				: type === 'matches'
 				? el( EntityPicker, {
 					key: 'leagues-multi',
 					kind: 'leagues',
@@ -561,7 +901,7 @@
 					onChange: ( value ) => set( { width: value } ),
 				} )
 			),
-			type !== 'matches' && type !== 'match'
+			! isX( type ) && type !== 'matches' && type !== 'match'
 				? el(
 					TextControl,
 					noMargin( {
@@ -592,7 +932,7 @@
 				? el(
 					ToggleControl,
 					noMargin( {
-						label: __( 'Show team logos', 'rotascore-live-scores-widget' ),
+						label: isX( type ) ? __( 'Show player and team images', 'rotascore-live-scores-widget' ) : __( 'Show team logos', 'rotascore-live-scores-widget' ),
 						checked: attrs.logos !== false,
 						onChange: ( value ) => set( { logos: value } ),
 					} )
@@ -609,20 +949,25 @@
 					} )
 				)
 				: null,
-			el(
-				ToggleControl,
-				noMargin( {
-					label: __( 'Let visitors change language, league and theme', 'rotascore-live-scores-widget' ),
-					checked: attrs.controls !== false,
-					onChange: ( value ) => set( { controls: value } ),
-				} )
-			)
+			isX( type )
+				? null
+				: el(
+					ToggleControl,
+					noMargin( {
+						label: __( 'Let visitors change language, league and theme', 'rotascore-live-scores-widget' ),
+						checked: attrs.controls !== false,
+						onChange: ( value ) => set( { controls: value } ),
+					} )
+				)
 		);
 	}
 
 	window.RotascoreLSW = {
 		LOCALES,
 		DEFAULTS,
+		XTYPES,
+		isX,
+		xOptions,
 		buildSrc,
 		buildShortcode,
 		isConfigured,

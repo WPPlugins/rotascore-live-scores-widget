@@ -24,7 +24,7 @@
 	}
 
 	const SHORTCODE_ATTRIBUTES = {
-		type: fromShortcode( 'string', ( named ) => ( [ 'standings', 'scorers', 'matches', 'match', 'team' ].indexOf( named.type ) !== -1 ? named.type : 'standings' ) ),
+		type: fromShortcode( 'string', ( named ) => ( [ 'standings', 'scorers', 'matches', 'match', 'team', 'players', 'transfers', 'analysis', 'card' ].indexOf( named.type ) !== -1 ? named.type : 'standings' ) ),
 		id: fromShortcode( 'string', ( named ) => named.id || '' ),
 		leagues: fromShortcode( 'string', ( named ) => named.leagues || '' ),
 		theme: fromShortcode( 'string', ( named ) => ( [ 'light', 'dark' ].indexOf( named.theme ) !== -1 ? named.theme : 'auto' ) ),
@@ -39,6 +39,17 @@
 		day: fromShortcode( 'string', ( named ) => ( [ 'yesterday', 'tomorrow' ].indexOf( named.day ) !== -1 ? named.day : 'today' ) ),
 		tz: fromShortcode( 'string', ( named ) => named.tz || '' ),
 		date: fromShortcode( 'string', ( named ) => named.date || '' ),
+		// The options of the newer types keep their shortcode names; the server validates each.
+		x: fromShortcode( 'object', ( named ) => {
+			const x = {};
+			const info = ui.XTYPES[ named.type ];
+			( info ? info.options : [] ).forEach( ( name ) => {
+				if ( typeof named[ name ] === 'string' && named[ name ] !== '' ) {
+					x[ name ] = named[ name ];
+				}
+			} );
+			return x;
+		} ),
 	};
 
 	function editorHostTheme() {
@@ -94,6 +105,46 @@
 				icon: 'groups',
 				keywords: [ __( 'club', 'rotascore-live-scores-widget' ), __( 'team', 'rotascore-live-scores-widget' ) ],
 				attributes: { type: 'team' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'players',
+				title: __( 'Rotascore Player Statistics', 'rotascore-live-scores-widget' ),
+				description: __( 'A table of players by nationality and league with their season numbers.', 'rotascore-live-scores-widget' ),
+				icon: 'id',
+				keywords: [ __( 'players', 'rotascore-live-scores-widget' ), __( 'statistics', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'players' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'transfers',
+				title: __( 'Rotascore Transfer Centre', 'rotascore-live-scores-widget' ),
+				description: __( 'The latest football transfers, with rumours kept separate.', 'rotascore-live-scores-widget' ),
+				icon: 'randomize',
+				keywords: [ __( 'transfers', 'rotascore-live-scores-widget' ), __( 'loans', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'transfers' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'analysis',
+				title: __( 'Rotascore Match Analysis', 'rotascore-live-scores-widget' ),
+				description: __( 'Momentum, expected goals, shot map and statistics of one match.', 'rotascore-live-scores-widget' ),
+				icon: 'chart-bar',
+				keywords: [ __( 'xG', 'rotascore-live-scores-widget' ), __( 'momentum', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'analysis' },
+				isActive: [ 'type' ],
+				scope: [ 'inserter', 'transform' ],
+			},
+			{
+				name: 'card',
+				title: __( 'Rotascore Share Card', 'rotascore-live-scores-widget' ),
+				description: __( 'A card of a match result, match statistics or a player season, with the Rotascore logo.', 'rotascore-live-scores-widget' ),
+				icon: 'share',
+				keywords: [ __( 'card', 'rotascore-live-scores-widget' ), __( 'share', 'rotascore-live-scores-widget' ) ],
+				attributes: { type: 'card' },
 				isActive: [ 'type' ],
 				scope: [ 'inserter', 'transform' ],
 			},

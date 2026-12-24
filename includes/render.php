@@ -422,6 +422,10 @@ function rotascore_lsw_render( $atts = array() ) {
  * @return string
  */
 function rotascore_lsw_shortcode( $atts ) {
+	// The newer types (players, transfers, analysis) have their own options.
+	if ( is_array( $atts ) && isset( $atts['type'] ) && isset( rotascore_lsw_x_types()[ sanitize_key( (string) $atts['type'] ) ] ) ) {
+		return rotascore_lsw_render_x( sanitize_key( (string) $atts['type'] ), $atts );
+	}
 	return rotascore_lsw_render(
 		shortcode_atts(
 			array(
