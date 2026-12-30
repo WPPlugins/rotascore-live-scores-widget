@@ -23,16 +23,27 @@ function rotascore_lsw_types() {
 }
 
 /**
- * Supported widget locales (the 53 Rotascore site locales).
+ * Title and source sentence per widget language and type, the same words the
+ * Rotascore site uses. widget-words.json is generated from the site catalogs
+ * (web/src/lib/embed/widget-words.ts); never edit it by hand.
+ *
+ * @return array<string,array<string,array{title:string,credit:string}>>
+ */
+function rotascore_lsw_words() {
+	static $words = null;
+	if ( null === $words ) {
+		$words = (array) json_decode( (string) file_get_contents( __DIR__ . '/widget-words.json' ), true );
+	}
+	return $words;
+}
+
+/**
+ * Supported widget locales (the Rotascore site locales).
  *
  * @return string[]
  */
 function rotascore_lsw_locales() {
-	return array(
-		'ar', 'az', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'fa', 'fi', 'fil', 'fr', 'he', 'hi',
-		'hr', 'hu', 'id', 'it', 'ja', 'ka', 'kk', 'km', 'kn', 'ko', 'lo', 'ms', 'my', 'nb', 'nl', 'pl', 'pt', 'pt-PT',
-		'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-Hant',
-	);
+	return array_keys( rotascore_lsw_words() );
 }
 
 /**
@@ -279,24 +290,35 @@ function rotascore_lsw_sanitize_atts( $atts ) {
 }
 
 /**
- * Localized iframe title per widget type.
+ * Iframe title of a widget type, in the widget's language.
  *
- * @param string $type Widget type.
+ * @param string $kind Widget type.
+ * @param string $lang Widget locale.
  * @return string
  */
-function rotascore_lsw_title( $type ) {
-	switch ( $type ) {
-		case 'matches':
-			return __( 'Rotascore football fixtures and live scores widget', 'rotascore-live-scores-widget' );
-		case 'scorers':
-			return __( 'Rotascore football top scorers widget', 'rotascore-live-scores-widget' );
-		case 'match':
-			return __( 'Rotascore football match widget', 'rotascore-live-scores-widget' );
-		case 'team':
-			return __( 'Rotascore football team widget', 'rotascore-live-scores-widget' );
-		default:
-			return __( 'Rotascore football standings widget', 'rotascore-live-scores-widget' );
-	}
+function rotascore_lsw_title( $kind, $lang ) {
+	$words = rotascore_lsw_words();
+	return $words[ $lang ][ $kind ]['title'];
+}
+
+/**
+ * The visible source line: a sentence in the widget's language that says what
+ * is shown, then a link to the Rotascore home of that language. The link text
+ * is the brand alone.
+ *
+ * @param string $kind Widget type.
+ * @param string $lang Widget locale.
+ * @param string $rel  The publisher's chosen rel ('' for a standard link).
+ * @return string HTML (escaped).
+ */
+function rotascore_lsw_source_line( $kind, $lang, $rel = '' ) {
+	$words = rotascore_lsw_words();
+	return sprintf(
+		'%1$s: <a href="%2$s"%3$s>Rotascore</a>',
+		esc_html( $words[ $lang ][ $kind ]['credit'] ),
+		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $lang ),
+		'' === $rel ? '' : ' rel="' . esc_attr( $rel ) . '"'
+	);
 }
 
 /**
@@ -311,25 +333,20 @@ function rotascore_lsw_credit_enabled() {
 }
 
 /**
- * The opt-in credit: a brand-only link in the host page, after the widget. It
+ * The opt-in credit: the source line in the host page, after the widget. It
  * inherits the theme colors; the plugin only knows ids, so it points at the
- * Rotascore home of the widget language, or at /en when that language is not
- * one of the site's indexed (hreflang) languages. Keep the list in sync with
- * web/src/lib/seo/hreflang-locales.ts.
+ * Rotascore home of the widget language.
  *
+ * @param string $kind Widget type.
  * @param string $lang Widget locale.
+ * @param string $rel  The publisher's chosen rel ('' for a standard link).
  * @return string HTML (escaped); empty when the owner did not opt in.
  */
-function rotascore_lsw_credit_html( $lang ) {
+function rotascore_lsw_credit_html( $kind, $lang, $rel = '' ) {
 	if ( ! rotascore_lsw_credit_enabled() ) {
 		return '';
 	}
-	$indexed = array( 'tr', 'ar', 'id', 'ms', 'en', 'es-419', 'es', 'pt', 'fr', 'de', 'it', 'fa', 'th', 'vi', 'bg', 'az', 'sw', 'pl', 'ro', 'bn', 'el', 'cs', 'sk' );
-	$target  = in_array( $lang, $indexed, true ) ? $lang : 'en';
-	return sprintf(
-		'<p class="rotascore-credit" style="margin:4px 0 0;font-size:12px;line-height:1.4;text-align:right"><a href="%1$s">Rotascore</a></p>',
-		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $target )
-	);
+	return '<p class="rotascore-credit" style="margin:4px 0 0;font-size:12px;line-height:1.4;text-align:right">' . rotascore_lsw_source_line( $kind, $lang, $rel ) . '</p>';
 }
 
 /**
@@ -354,7 +371,7 @@ function rotascore_lsw_render( $atts = array() ) {
 		'class'       => 'rotascore-widget',
 		'data-type'   => $clean['type'],
 		'data-locale' => $clean['lang'],
-		'data-title'  => rotascore_lsw_title( $clean['type'] ),
+		'data-title'  => rotascore_lsw_title( $clean['type'], $clean['lang'] ),
 		'data-height' => (string) $clean['height'],
 	);
 	if ( 'matches' === $clean['type'] ) {
@@ -404,11 +421,10 @@ function rotascore_lsw_render( $atts = array() ) {
 
 	// Without JavaScript the visitor still gets a link to the same content.
 	return sprintf(
-		'<div%1$s><noscript><a href="%2$s">%3$s</a></noscript></div>%4$s',
+		'<div%1$s><noscript>%2$s</noscript></div>%3$s',
 		$html,
-		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $clean['lang'] ),
-		esc_html( rotascore_lsw_title( $clean['type'] ) ),
-		rotascore_lsw_credit_html( $clean['lang'] )
+		rotascore_lsw_source_line( $clean['type'], $clean['lang'] ),
+		rotascore_lsw_credit_html( $clean['type'], $clean['lang'] )
 	);
 }
 

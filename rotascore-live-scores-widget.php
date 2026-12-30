@@ -3,7 +3,7 @@
  * Plugin Name:       Rotascore Live Scores Widget
  * Plugin URI:        https://www.rotascore.com/en/widgets
  * Description:       Embed free live football scores, standings and fixtures widgets from Rotascore with a block, a shortcode or a widget.
- * Version:           1.7.0
+ * Version:           1.7.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Rotascore
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ROTASCORE_LSW_VERSION', '1.7.0' );
+define( 'ROTASCORE_LSW_VERSION', '1.7.1' );
 define( 'ROTASCORE_LSW_FILE', __FILE__ );
 define( 'ROTASCORE_LSW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ROTASCORE_LSW_URL', plugin_dir_url( __FILE__ ) );

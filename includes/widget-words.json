@@ -1,0 +1,2228 @@
+{
+	"ar": {
+		"standings": {
+			"title": "جدول ترتيب الدوري من Rotascore",
+			"credit": "ترتيب الدوري"
+		},
+		"scorers": {
+			"title": "Rotascore الهدافون",
+			"credit": "الهدافون"
+		},
+		"matches": {
+			"title": "مباريات اليوم من Rotascore",
+			"credit": "نتائج مباشرة"
+		},
+		"match": {
+			"title": "Rotascore مباراة",
+			"credit": "نتائج مباشرة"
+		},
+		"team": {
+			"title": "مباريات الفريق من Rotascore",
+			"credit": "مباريات الفريق"
+		},
+		"players": {
+			"title": "Rotascore: إحصائيات اللاعبين",
+			"credit": "إحصائيات اللاعبين"
+		},
+		"compare": {
+			"title": "Rotascore: مقارنة اللاعبين",
+			"credit": "مقارنة اللاعبين"
+		},
+		"analysis": {
+			"title": "Rotascore: تحليل المباراة المباشر",
+			"credit": "تحليل المباراة المباشر"
+		},
+		"transfers": {
+			"title": "Rotascore: أخبار وبيانات الانتقالات",
+			"credit": "أخبار وبيانات الانتقالات"
+		},
+		"card": {
+			"title": "Rotascore: نتائج مباشرة وإحصائيات كرة القدم",
+			"credit": "نتائج مباشرة وإحصائيات كرة القدم"
+		}
+	},
+	"az": {
+		"standings": {
+			"title": "Rotascore liqa cədvəli",
+			"credit": "Liqa cədvəli"
+		},
+		"scorers": {
+			"title": "Rotascore Bombardirlər",
+			"credit": "Bombardirlər"
+		},
+		"matches": {
+			"title": "Rotascore günün oyunları",
+			"credit": "Canlı hesab"
+		},
+		"match": {
+			"title": "Rotascore matç",
+			"credit": "Canlı hesab"
+		},
+		"team": {
+			"title": "Rotascore komanda oyunları",
+			"credit": "Komanda oyunları"
+		},
+		"players": {
+			"title": "Rotascore: Oyunçu statistikası",
+			"credit": "Oyunçu statistikası"
+		},
+		"compare": {
+			"title": "Rotascore: Oyunçuların müqayisəsi",
+			"credit": "Oyunçuların müqayisəsi"
+		},
+		"analysis": {
+			"title": "Rotascore: Canlı oyun təhlili",
+			"credit": "Canlı oyun təhlili"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfer xəbərləri və məlumatları",
+			"credit": "Transfer xəbərləri və məlumatları"
+		},
+		"card": {
+			"title": "Rotascore: Canlı nəticələr və futbol statistikası",
+			"credit": "Canlı nəticələr və futbol statistikası"
+		}
+	},
+	"bg": {
+		"standings": {
+			"title": "Класиране на първенството в Rotascore",
+			"credit": "Класиране"
+		},
+		"scorers": {
+			"title": "Rotascore Голмайстори",
+			"credit": "Голмайстори"
+		},
+		"matches": {
+			"title": "Мачове на деня в Rotascore",
+			"credit": "Резултати на живо"
+		},
+		"match": {
+			"title": "Rotascore мач",
+			"credit": "Резултати на живо"
+		},
+		"team": {
+			"title": "Мачове на отбора в Rotascore",
+			"credit": "Мачове на отбор"
+		},
+		"players": {
+			"title": "Rotascore: Статистика на играчите",
+			"credit": "Статистика на играчите"
+		},
+		"compare": {
+			"title": "Rotascore: Сравнение на играчи",
+			"credit": "Сравнение на играчи"
+		},
+		"analysis": {
+			"title": "Rotascore: Анализ на мача на живо",
+			"credit": "Анализ на мача на живо"
+		},
+		"transfers": {
+			"title": "Rotascore: Трансферни новини и данни",
+			"credit": "Трансферни новини и данни"
+		},
+		"card": {
+			"title": "Rotascore: Резултати на живо и футболна статистика",
+			"credit": "Резултати на живо и футболна статистика"
+		}
+	},
+	"bn": {
+		"standings": {
+			"title": "Rotascore লিগ পয়েন্ট টেবিল",
+			"credit": "লিগ পয়েন্ট টেবিল"
+		},
+		"scorers": {
+			"title": "Rotascore সর্বোচ্চ গোলদাতা",
+			"credit": "সর্বোচ্চ গোলদাতা"
+		},
+		"matches": {
+			"title": "Rotascore আজকের ম্যাচ",
+			"credit": "লাইভ স্কোর"
+		},
+		"match": {
+			"title": "Rotascore ম্যাচ",
+			"credit": "লাইভ স্কোর"
+		},
+		"team": {
+			"title": "Rotascore দলের ম্যাচ",
+			"credit": "দলের ম্যাচ"
+		},
+		"players": {
+			"title": "Rotascore: খেলোয়াড়ের পরিসংখ্যান",
+			"credit": "খেলোয়াড়ের পরিসংখ্যান"
+		},
+		"compare": {
+			"title": "Rotascore: খেলোয়াড় তুলনা",
+			"credit": "খেলোয়াড় তুলনা"
+		},
+		"analysis": {
+			"title": "Rotascore: লাইভ ম্যাচ বিশ্লেষণ",
+			"credit": "লাইভ ম্যাচ বিশ্লেষণ"
+		},
+		"transfers": {
+			"title": "Rotascore: দলবদলের খবর ও তথ্য",
+			"credit": "দলবদলের খবর ও তথ্য"
+		},
+		"card": {
+			"title": "Rotascore: লাইভ স্কোর ও ফুটবল পরিসংখ্যান",
+			"credit": "লাইভ স্কোর ও ফুটবল পরিসংখ্যান"
+		}
+	},
+	"ca": {
+		"standings": {
+			"title": "Classificació de la lliga a Rotascore",
+			"credit": "Classificació de la lliga"
+		},
+		"scorers": {
+			"title": "Rotascore Màxims golejadors",
+			"credit": "Màxims golejadors"
+		},
+		"matches": {
+			"title": "Partits d'avui a Rotascore",
+			"credit": "Resultats en directe"
+		},
+		"match": {
+			"title": "Rotascore partit",
+			"credit": "Resultats en directe"
+		},
+		"team": {
+			"title": "Partits de l'equip a Rotascore",
+			"credit": "Partits de l'equip"
+		},
+		"players": {
+			"title": "Rotascore: Estadístiques de jugadors",
+			"credit": "Estadístiques de jugadors"
+		},
+		"compare": {
+			"title": "Rotascore: Comparació de jugadors",
+			"credit": "Comparació de jugadors"
+		},
+		"analysis": {
+			"title": "Rotascore: Anàlisi del partit en directe",
+			"credit": "Anàlisi del partit en directe"
+		},
+		"transfers": {
+			"title": "Rotascore: Notícies i dades de fitxatges",
+			"credit": "Notícies i dades de fitxatges"
+		},
+		"card": {
+			"title": "Rotascore: Resultats en directe i estadístiques de futbol",
+			"credit": "Resultats en directe i estadístiques de futbol"
+		}
+	},
+	"cs": {
+		"standings": {
+			"title": "Tabulka ligy Rotascore",
+			"credit": "Tabulka ligy"
+		},
+		"scorers": {
+			"title": "Rotascore Tabulka střelců",
+			"credit": "Tabulka střelců"
+		},
+		"matches": {
+			"title": "Dnešní zápasy Rotascore",
+			"credit": "Výsledky živě"
+		},
+		"match": {
+			"title": "Rotascore zápas",
+			"credit": "Výsledky živě"
+		},
+		"team": {
+			"title": "Zápasy týmu Rotascore",
+			"credit": "Zápasy týmu"
+		},
+		"players": {
+			"title": "Rotascore: Statistiky hráčů",
+			"credit": "Statistiky hráčů"
+		},
+		"compare": {
+			"title": "Rotascore: Srovnání hráčů",
+			"credit": "Srovnání hráčů"
+		},
+		"analysis": {
+			"title": "Rotascore: Živá analýza zápasu",
+			"credit": "Živá analýza zápasu"
+		},
+		"transfers": {
+			"title": "Rotascore: Přestupové zprávy a data",
+			"credit": "Přestupové zprávy a data"
+		},
+		"card": {
+			"title": "Rotascore: Živé výsledky a fotbalové statistiky",
+			"credit": "Živé výsledky a fotbalové statistiky"
+		}
+	},
+	"da": {
+		"standings": {
+			"title": "Rotascore ligatabel",
+			"credit": "Ligatabel"
+		},
+		"scorers": {
+			"title": "Rotascore Topscorere",
+			"credit": "Topscorere"
+		},
+		"matches": {
+			"title": "Rotascore dagens kampe",
+			"credit": "Livescore"
+		},
+		"match": {
+			"title": "Rotascore kamp",
+			"credit": "Livescore"
+		},
+		"team": {
+			"title": "Rotascore holdets kampe",
+			"credit": "Holdets kampe"
+		},
+		"players": {
+			"title": "Rotascore: Spillerstatistik",
+			"credit": "Spillerstatistik"
+		},
+		"compare": {
+			"title": "Rotascore: Spillersammenligning",
+			"credit": "Spillersammenligning"
+		},
+		"analysis": {
+			"title": "Rotascore: Live kampanalyse",
+			"credit": "Live kampanalyse"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfernyheder og -data",
+			"credit": "Transfernyheder og -data"
+		},
+		"card": {
+			"title": "Rotascore: Livescore og fodboldstatistik",
+			"credit": "Livescore og fodboldstatistik"
+		}
+	},
+	"de": {
+		"standings": {
+			"title": "Rotascore Ligatabelle",
+			"credit": "Ligatabelle"
+		},
+		"scorers": {
+			"title": "Rotascore Torschützenliste",
+			"credit": "Torschützenliste"
+		},
+		"matches": {
+			"title": "Rotascore Spiele des Tages",
+			"credit": "Live-Ergebnisse"
+		},
+		"match": {
+			"title": "Rotascore spiel",
+			"credit": "Live-Ergebnisse"
+		},
+		"team": {
+			"title": "Rotascore Spiele des Teams",
+			"credit": "Spiele des Teams"
+		},
+		"players": {
+			"title": "Rotascore: Spielerstatistiken",
+			"credit": "Spielerstatistiken"
+		},
+		"compare": {
+			"title": "Rotascore: Spielervergleich",
+			"credit": "Spielervergleich"
+		},
+		"analysis": {
+			"title": "Rotascore: Live-Spielanalyse",
+			"credit": "Live-Spielanalyse"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfernews und -daten",
+			"credit": "Transfernews und -daten"
+		},
+		"card": {
+			"title": "Rotascore: Live-Ergebnisse und Fußballstatistiken",
+			"credit": "Live-Ergebnisse und Fußballstatistiken"
+		}
+	},
+	"el": {
+		"standings": {
+			"title": "Βαθμολογία πρωταθλήματος Rotascore",
+			"credit": "Βαθμολογία πρωταθλήματος"
+		},
+		"scorers": {
+			"title": "Rotascore Σκόρερ",
+			"credit": "Σκόρερ"
+		},
+		"matches": {
+			"title": "Αγώνες της ημέρας Rotascore",
+			"credit": "Livescore"
+		},
+		"match": {
+			"title": "Rotascore αγώνας",
+			"credit": "Livescore"
+		},
+		"team": {
+			"title": "Αγώνες ομάδας Rotascore",
+			"credit": "Αγώνες ομάδας"
+		},
+		"players": {
+			"title": "Rotascore: Στατιστικά παικτών",
+			"credit": "Στατιστικά παικτών"
+		},
+		"compare": {
+			"title": "Rotascore: Σύγκριση παικτών",
+			"credit": "Σύγκριση παικτών"
+		},
+		"analysis": {
+			"title": "Rotascore: Ζωντανή ανάλυση αγώνα",
+			"credit": "Ζωντανή ανάλυση αγώνα"
+		},
+		"transfers": {
+			"title": "Rotascore: Μεταγραφικά νέα και δεδομένα",
+			"credit": "Μεταγραφικά νέα και δεδομένα"
+		},
+		"card": {
+			"title": "Rotascore: Ζωντανά σκορ και στατιστικά ποδοσφαίρου",
+			"credit": "Ζωντανά σκορ και στατιστικά ποδοσφαίρου"
+		}
+	},
+	"en": {
+		"standings": {
+			"title": "Rotascore league standings",
+			"credit": "League standings"
+		},
+		"scorers": {
+			"title": "Rotascore league top scorers",
+			"credit": "Top scorers"
+		},
+		"matches": {
+			"title": "Rotascore today's matches",
+			"credit": "Live scores"
+		},
+		"match": {
+			"title": "Rotascore match",
+			"credit": "Live scores"
+		},
+		"team": {
+			"title": "Rotascore team matches",
+			"credit": "Team matches"
+		},
+		"players": {
+			"title": "Rotascore: Player statistics",
+			"credit": "Player statistics"
+		},
+		"compare": {
+			"title": "Rotascore: Player comparison",
+			"credit": "Player comparison"
+		},
+		"analysis": {
+			"title": "Rotascore: Live match analysis",
+			"credit": "Live match analysis"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfer news & data",
+			"credit": "Transfer news & data"
+		},
+		"card": {
+			"title": "Rotascore: Live football scores & statistics",
+			"credit": "Live football scores & statistics"
+		}
+	},
+	"es": {
+		"standings": {
+			"title": "Clasificación de la liga en Rotascore",
+			"credit": "Clasificación de la liga"
+		},
+		"scorers": {
+			"title": "Rotascore Máximos goleadores",
+			"credit": "Máximos goleadores"
+		},
+		"matches": {
+			"title": "Partidos de hoy en Rotascore",
+			"credit": "Resultados en directo"
+		},
+		"match": {
+			"title": "Rotascore partido",
+			"credit": "Resultados en directo"
+		},
+		"team": {
+			"title": "Partidos del equipo en Rotascore",
+			"credit": "Partidos del equipo"
+		},
+		"players": {
+			"title": "Rotascore: Estadísticas de jugadores",
+			"credit": "Estadísticas de jugadores"
+		},
+		"compare": {
+			"title": "Rotascore: Comparativa de jugadores",
+			"credit": "Comparativa de jugadores"
+		},
+		"analysis": {
+			"title": "Rotascore: Análisis del partido en directo",
+			"credit": "Análisis del partido en directo"
+		},
+		"transfers": {
+			"title": "Rotascore: Noticias y datos de fichajes",
+			"credit": "Noticias y datos de fichajes"
+		},
+		"card": {
+			"title": "Rotascore: Resultados en directo y estadísticas",
+			"credit": "Resultados en directo y estadísticas"
+		}
+	},
+	"es-419": {
+		"standings": {
+			"title": "Tabla de posiciones de la liga en Rotascore",
+			"credit": "Tabla de posiciones"
+		},
+		"scorers": {
+			"title": "Rotascore Goleadores",
+			"credit": "Goleadores"
+		},
+		"matches": {
+			"title": "Partidos de hoy en Rotascore",
+			"credit": "Marcadores en vivo"
+		},
+		"match": {
+			"title": "Rotascore partido",
+			"credit": "Marcadores en vivo"
+		},
+		"team": {
+			"title": "Partidos del equipo en Rotascore",
+			"credit": "Partidos del equipo"
+		},
+		"players": {
+			"title": "Rotascore: Estadísticas de jugadores",
+			"credit": "Estadísticas de jugadores"
+		},
+		"compare": {
+			"title": "Rotascore: Comparación de jugadores",
+			"credit": "Comparación de jugadores"
+		},
+		"analysis": {
+			"title": "Rotascore: Análisis del partido en vivo",
+			"credit": "Análisis del partido en vivo"
+		},
+		"transfers": {
+			"title": "Rotascore: Noticias y datos de fichajes",
+			"credit": "Noticias y datos de fichajes"
+		},
+		"card": {
+			"title": "Rotascore: Resultados en vivo y estadísticas",
+			"credit": "Resultados en vivo y estadísticas"
+		}
+	},
+	"fa": {
+		"standings": {
+			"title": "جدول رده‌بندی لیگ Rotascore",
+			"credit": "جدول رده‌بندی لیگ"
+		},
+		"scorers": {
+			"title": "Rotascore گلزنان برتر",
+			"credit": "گلزنان برتر"
+		},
+		"matches": {
+			"title": "بازی‌های امروز Rotascore",
+			"credit": "نتایج زنده"
+		},
+		"match": {
+			"title": "Rotascore بازی",
+			"credit": "نتایج زنده"
+		},
+		"team": {
+			"title": "بازی‌های تیم Rotascore",
+			"credit": "بازی‌های تیم"
+		},
+		"players": {
+			"title": "Rotascore: آمار بازیکنان",
+			"credit": "آمار بازیکنان"
+		},
+		"compare": {
+			"title": "Rotascore: مقایسه بازیکنان",
+			"credit": "مقایسه بازیکنان"
+		},
+		"analysis": {
+			"title": "Rotascore: تحلیل زنده بازی",
+			"credit": "تحلیل زنده بازی"
+		},
+		"transfers": {
+			"title": "Rotascore: اخبار و داده‌های نقل‌وانتقالات",
+			"credit": "اخبار و داده‌های نقل‌وانتقالات"
+		},
+		"card": {
+			"title": "Rotascore: نتایج زنده و آمار فوتبال",
+			"credit": "نتایج زنده و آمار فوتبال"
+		}
+	},
+	"fi": {
+		"standings": {
+			"title": "Rotascore-sarjataulukko",
+			"credit": "Sarjataulukko"
+		},
+		"scorers": {
+			"title": "Rotascore Maalipörssi",
+			"credit": "Maalipörssi"
+		},
+		"matches": {
+			"title": "Rotascoren päivän ottelut",
+			"credit": "Livetulokset"
+		},
+		"match": {
+			"title": "Rotascore ottelu",
+			"credit": "Livetulokset"
+		},
+		"team": {
+			"title": "Rotascoren joukkueen ottelut",
+			"credit": "Joukkueen ottelut"
+		},
+		"players": {
+			"title": "Rotascore: Pelaajatilastot",
+			"credit": "Pelaajatilastot"
+		},
+		"compare": {
+			"title": "Rotascore: Pelaajavertailu",
+			"credit": "Pelaajavertailu"
+		},
+		"analysis": {
+			"title": "Rotascore: Ottelun live-analyysi",
+			"credit": "Ottelun live-analyysi"
+		},
+		"transfers": {
+			"title": "Rotascore: Siirtouutiset ja -tiedot",
+			"credit": "Siirtouutiset ja -tiedot"
+		},
+		"card": {
+			"title": "Rotascore: Live-tulokset ja jalkapallotilastot",
+			"credit": "Live-tulokset ja jalkapallotilastot"
+		}
+	},
+	"fil": {
+		"standings": {
+			"title": "Standing ng liga sa Rotascore",
+			"credit": "Standing ng liga"
+		},
+		"scorers": {
+			"title": "Rotascore Mga top scorer",
+			"credit": "Mga top scorer"
+		},
+		"matches": {
+			"title": "Mga laban ngayon sa Rotascore",
+			"credit": "Live score"
+		},
+		"match": {
+			"title": "Rotascore laban",
+			"credit": "Live score"
+		},
+		"team": {
+			"title": "Mga laban ng koponan sa Rotascore",
+			"credit": "Mga laban ng koponan"
+		},
+		"players": {
+			"title": "Rotascore: Istatistika ng mga manlalaro",
+			"credit": "Istatistika ng mga manlalaro"
+		},
+		"compare": {
+			"title": "Rotascore: Paghahambing ng mga manlalaro",
+			"credit": "Paghahambing ng mga manlalaro"
+		},
+		"analysis": {
+			"title": "Rotascore: Live na pagsusuri ng laban",
+			"credit": "Live na pagsusuri ng laban"
+		},
+		"transfers": {
+			"title": "Rotascore: Balita at datos ng transfer",
+			"credit": "Balita at datos ng transfer"
+		},
+		"card": {
+			"title": "Rotascore: Live score at istatistika ng football",
+			"credit": "Live score at istatistika ng football"
+		}
+	},
+	"fr": {
+		"standings": {
+			"title": "Rotascore – classement du championnat",
+			"credit": "Classement du championnat"
+		},
+		"scorers": {
+			"title": "Rotascore Meilleurs buteurs",
+			"credit": "Meilleurs buteurs"
+		},
+		"matches": {
+			"title": "Rotascore – matchs du jour",
+			"credit": "Scores en direct"
+		},
+		"match": {
+			"title": "Rotascore match",
+			"credit": "Scores en direct"
+		},
+		"team": {
+			"title": "Rotascore – matchs de l'équipe",
+			"credit": "Matchs d'une équipe"
+		},
+		"players": {
+			"title": "Rotascore: Statistiques des joueurs",
+			"credit": "Statistiques des joueurs"
+		},
+		"compare": {
+			"title": "Rotascore: Comparaison de joueurs",
+			"credit": "Comparaison de joueurs"
+		},
+		"analysis": {
+			"title": "Rotascore: Analyse du match en direct",
+			"credit": "Analyse du match en direct"
+		},
+		"transfers": {
+			"title": "Rotascore: Actualités et données des transferts",
+			"credit": "Actualités et données des transferts"
+		},
+		"card": {
+			"title": "Rotascore: Scores en direct et statistiques de football",
+			"credit": "Scores en direct et statistiques de football"
+		}
+	},
+	"he": {
+		"standings": {
+			"title": "טבלת הליגה ב-Rotascore",
+			"credit": "טבלת הליגה"
+		},
+		"scorers": {
+			"title": "Rotascore כובשים מובילים",
+			"credit": "כובשים מובילים"
+		},
+		"matches": {
+			"title": "משחקי היום ב-Rotascore",
+			"credit": "תוצאות לייב"
+		},
+		"match": {
+			"title": "Rotascore משחק",
+			"credit": "תוצאות לייב"
+		},
+		"team": {
+			"title": "משחקי הקבוצה ב-Rotascore",
+			"credit": "משחקי הקבוצה"
+		},
+		"players": {
+			"title": "Rotascore: סטטיסטיקות שחקנים",
+			"credit": "סטטיסטיקות שחקנים"
+		},
+		"compare": {
+			"title": "Rotascore: השוואת שחקנים",
+			"credit": "השוואת שחקנים"
+		},
+		"analysis": {
+			"title": "Rotascore: ניתוח משחק חי",
+			"credit": "ניתוח משחק חי"
+		},
+		"transfers": {
+			"title": "Rotascore: חדשות ונתוני העברות",
+			"credit": "חדשות ונתוני העברות"
+		},
+		"card": {
+			"title": "Rotascore: תוצאות חיות וסטטיסטיקות כדורגל",
+			"credit": "תוצאות חיות וסטטיסטיקות כדורגל"
+		}
+	},
+	"hi": {
+		"standings": {
+			"title": "Rotascore लीग अंक तालिका",
+			"credit": "लीग अंक तालिका"
+		},
+		"scorers": {
+			"title": "Rotascore टॉप स्कोरर",
+			"credit": "टॉप स्कोरर"
+		},
+		"matches": {
+			"title": "Rotascore आज के मैच",
+			"credit": "लाइव स्कोर"
+		},
+		"match": {
+			"title": "Rotascore मैच",
+			"credit": "लाइव स्कोर"
+		},
+		"team": {
+			"title": "Rotascore टीम के मैच",
+			"credit": "टीम के मैच"
+		},
+		"players": {
+			"title": "Rotascore: खिलाड़ियों के आँकड़े",
+			"credit": "खिलाड़ियों के आँकड़े"
+		},
+		"compare": {
+			"title": "Rotascore: खिलाड़ियों की तुलना",
+			"credit": "खिलाड़ियों की तुलना"
+		},
+		"analysis": {
+			"title": "Rotascore: लाइव मैच विश्लेषण",
+			"credit": "लाइव मैच विश्लेषण"
+		},
+		"transfers": {
+			"title": "Rotascore: ट्रांसफ़र ख़बरें और डेटा",
+			"credit": "ट्रांसफ़र ख़बरें और डेटा"
+		},
+		"card": {
+			"title": "Rotascore: लाइव स्कोर और फ़ुटबॉल आँकड़े",
+			"credit": "लाइव स्कोर और फ़ुटबॉल आँकड़े"
+		}
+	},
+	"hr": {
+		"standings": {
+			"title": "Tablica lige Rotascore",
+			"credit": "Tablica lige"
+		},
+		"scorers": {
+			"title": "Rotascore Lista strijelaca",
+			"credit": "Lista strijelaca"
+		},
+		"matches": {
+			"title": "Današnje utakmice Rotascore",
+			"credit": "Rezultati uživo"
+		},
+		"match": {
+			"title": "Rotascore utakmica",
+			"credit": "Rezultati uživo"
+		},
+		"team": {
+			"title": "Utakmice momčadi Rotascore",
+			"credit": "Utakmice momčadi"
+		},
+		"players": {
+			"title": "Rotascore: Statistika igrača",
+			"credit": "Statistika igrača"
+		},
+		"compare": {
+			"title": "Rotascore: Usporedba igrača",
+			"credit": "Usporedba igrača"
+		},
+		"analysis": {
+			"title": "Rotascore: Analiza utakmice uživo",
+			"credit": "Analiza utakmice uživo"
+		},
+		"transfers": {
+			"title": "Rotascore: Transferne vijesti i podaci",
+			"credit": "Transferne vijesti i podaci"
+		},
+		"card": {
+			"title": "Rotascore: Rezultati uživo i nogometna statistika",
+			"credit": "Rezultati uživo i nogometna statistika"
+		}
+	},
+	"hu": {
+		"standings": {
+			"title": "Rotascore bajnoki tabella",
+			"credit": "Bajnoki tabella"
+		},
+		"scorers": {
+			"title": "Rotascore Góllövőlista",
+			"credit": "Góllövőlista"
+		},
+		"matches": {
+			"title": "Rotascore mai mérkőzések",
+			"credit": "Élő eredmények"
+		},
+		"match": {
+			"title": "Rotascore mérkőzés",
+			"credit": "Élő eredmények"
+		},
+		"team": {
+			"title": "Rotascore csapat mérkőzései",
+			"credit": "Csapat mérkőzései"
+		},
+		"players": {
+			"title": "Rotascore: Játékosstatisztikák",
+			"credit": "Játékosstatisztikák"
+		},
+		"compare": {
+			"title": "Rotascore: Játékosok összehasonlítása",
+			"credit": "Játékosok összehasonlítása"
+		},
+		"analysis": {
+			"title": "Rotascore: Élő mérkőzéselemzés",
+			"credit": "Élő mérkőzéselemzés"
+		},
+		"transfers": {
+			"title": "Rotascore: Átigazolási hírek és adatok",
+			"credit": "Átigazolási hírek és adatok"
+		},
+		"card": {
+			"title": "Rotascore: Élő eredmények és futballstatisztikák",
+			"credit": "Élő eredmények és futballstatisztikák"
+		}
+	},
+	"id": {
+		"standings": {
+			"title": "Klasemen liga Rotascore",
+			"credit": "Klasemen liga"
+		},
+		"scorers": {
+			"title": "Rotascore Top skor",
+			"credit": "Top skor"
+		},
+		"matches": {
+			"title": "Pertandingan hari ini Rotascore",
+			"credit": "Live score"
+		},
+		"match": {
+			"title": "Rotascore pertandingan",
+			"credit": "Live score"
+		},
+		"team": {
+			"title": "Pertandingan tim Rotascore",
+			"credit": "Pertandingan tim"
+		},
+		"players": {
+			"title": "Rotascore: Statistik pemain",
+			"credit": "Statistik pemain"
+		},
+		"compare": {
+			"title": "Rotascore: Perbandingan pemain",
+			"credit": "Perbandingan pemain"
+		},
+		"analysis": {
+			"title": "Rotascore: Analisis pertandingan langsung",
+			"credit": "Analisis pertandingan langsung"
+		},
+		"transfers": {
+			"title": "Rotascore: Berita dan data transfer",
+			"credit": "Berita dan data transfer"
+		},
+		"card": {
+			"title": "Rotascore: Skor langsung dan statistik sepak bola",
+			"credit": "Skor langsung dan statistik sepak bola"
+		}
+	},
+	"it": {
+		"standings": {
+			"title": "Classifica del campionato su Rotascore",
+			"credit": "Classifica del campionato"
+		},
+		"scorers": {
+			"title": "Rotascore Classifica marcatori",
+			"credit": "Classifica marcatori"
+		},
+		"matches": {
+			"title": "Partite di oggi su Rotascore",
+			"credit": "Risultati in diretta"
+		},
+		"match": {
+			"title": "Rotascore partita",
+			"credit": "Risultati in diretta"
+		},
+		"team": {
+			"title": "Partite della squadra su Rotascore",
+			"credit": "Partite della squadra"
+		},
+		"players": {
+			"title": "Rotascore: Statistiche dei giocatori",
+			"credit": "Statistiche dei giocatori"
+		},
+		"compare": {
+			"title": "Rotascore: Confronto tra giocatori",
+			"credit": "Confronto tra giocatori"
+		},
+		"analysis": {
+			"title": "Rotascore: Analisi della partita in diretta",
+			"credit": "Analisi della partita in diretta"
+		},
+		"transfers": {
+			"title": "Rotascore: Notizie e dati di calciomercato",
+			"credit": "Notizie e dati di calciomercato"
+		},
+		"card": {
+			"title": "Rotascore: Risultati in diretta e statistiche di calcio",
+			"credit": "Risultati in diretta e statistiche di calcio"
+		}
+	},
+	"ja": {
+		"standings": {
+			"title": "Rotascore リーグ順位表",
+			"credit": "リーグ順位表"
+		},
+		"scorers": {
+			"title": "Rotascore 得点ランキング",
+			"credit": "得点ランキング"
+		},
+		"matches": {
+			"title": "Rotascore 本日の試合",
+			"credit": "ライブスコア"
+		},
+		"match": {
+			"title": "Rotascore 試合",
+			"credit": "ライブスコア"
+		},
+		"team": {
+			"title": "Rotascore チームの試合",
+			"credit": "チームの試合"
+		},
+		"players": {
+			"title": "Rotascore: 選手スタッツ",
+			"credit": "選手スタッツ"
+		},
+		"compare": {
+			"title": "Rotascore: 選手比較",
+			"credit": "選手比較"
+		},
+		"analysis": {
+			"title": "Rotascore: ライブ試合分析",
+			"credit": "ライブ試合分析"
+		},
+		"transfers": {
+			"title": "Rotascore: 移籍ニュースとデータ",
+			"credit": "移籍ニュースとデータ"
+		},
+		"card": {
+			"title": "Rotascore: ライブスコアとサッカー統計",
+			"credit": "ライブスコアとサッカー統計"
+		}
+	},
+	"ka": {
+		"standings": {
+			"title": "Rotascore ლიგის ცხრილი",
+			"credit": "ლიგის ცხრილი"
+		},
+		"scorers": {
+			"title": "Rotascore ბომბარდირები",
+			"credit": "ბომბარდირები"
+		},
+		"matches": {
+			"title": "Rotascore დღის მატჩები",
+			"credit": "ცოცხალი ანგარიში"
+		},
+		"match": {
+			"title": "Rotascore მატჩი",
+			"credit": "ცოცხალი ანგარიში"
+		},
+		"team": {
+			"title": "Rotascore გუნდის მატჩები",
+			"credit": "გუნდის მატჩები"
+		},
+		"players": {
+			"title": "Rotascore: ფეხბურთელების სტატისტიკა",
+			"credit": "ფეხბურთელების სტატისტიკა"
+		},
+		"compare": {
+			"title": "Rotascore: ფეხბურთელების შედარება",
+			"credit": "ფეხბურთელების შედარება"
+		},
+		"analysis": {
+			"title": "Rotascore: მატჩის ლაივ ანალიზი",
+			"credit": "მატჩის ლაივ ანალიზი"
+		},
+		"transfers": {
+			"title": "Rotascore: სატრანსფერო ამბები და მონაცემები",
+			"credit": "სატრანსფერო ამბები და მონაცემები"
+		},
+		"card": {
+			"title": "Rotascore: ლაივ ანგარიშები და ფეხბურთის სტატისტიკა",
+			"credit": "ლაივ ანგარიშები და ფეხბურთის სტატისტიკა"
+		}
+	},
+	"kk": {
+		"standings": {
+			"title": "Rotascore лига кестесі",
+			"credit": "Лига кестесі"
+		},
+		"scorers": {
+			"title": "Rotascore Бомбардирлер",
+			"credit": "Бомбардирлер"
+		},
+		"matches": {
+			"title": "Rotascore бүгінгі ойындар",
+			"credit": "Тікелей нәтижелер"
+		},
+		"match": {
+			"title": "Rotascore матч",
+			"credit": "Тікелей нәтижелер"
+		},
+		"team": {
+			"title": "Rotascore команда ойындары",
+			"credit": "Команда ойындары"
+		},
+		"players": {
+			"title": "Rotascore: Ойыншылар статистикасы",
+			"credit": "Ойыншылар статистикасы"
+		},
+		"compare": {
+			"title": "Rotascore: Ойыншыларды салыстыру",
+			"credit": "Ойыншыларды салыстыру"
+		},
+		"analysis": {
+			"title": "Rotascore: Матчтың тікелей талдауы",
+			"credit": "Матчтың тікелей талдауы"
+		},
+		"transfers": {
+			"title": "Rotascore: Трансфер жаңалықтары мен деректері",
+			"credit": "Трансфер жаңалықтары мен деректері"
+		},
+		"card": {
+			"title": "Rotascore: Тікелей нәтижелер мен футбол статистикасы",
+			"credit": "Тікелей нәтижелер мен футбол статистикасы"
+		}
+	},
+	"km": {
+		"standings": {
+			"title": "តារាងចំណាត់ថ្នាក់លីក Rotascore",
+			"credit": "តារាងចំណាត់ថ្នាក់លីក"
+		},
+		"scorers": {
+			"title": "Rotascore អ្នករកគ្រាប់បាល់ច្រើនជាងគេ",
+			"credit": "អ្នករកគ្រាប់បាល់ច្រើនជាងគេ"
+		},
+		"matches": {
+			"title": "ការប្រកួតថ្ងៃនេះ Rotascore",
+			"credit": "លទ្ធផលផ្ទាល់"
+		},
+		"match": {
+			"title": "Rotascore ការប្រកួត",
+			"credit": "លទ្ធផលផ្ទាល់"
+		},
+		"team": {
+			"title": "ការប្រកួតរបស់ក្រុម Rotascore",
+			"credit": "ការប្រកួតរបស់ក្រុម"
+		},
+		"players": {
+			"title": "Rotascore: ស្ថិតិកីឡាករ",
+			"credit": "ស្ថិតិកីឡាករ"
+		},
+		"compare": {
+			"title": "Rotascore: ការប្រៀបធៀបកីឡាករ",
+			"credit": "ការប្រៀបធៀបកីឡាករ"
+		},
+		"analysis": {
+			"title": "Rotascore: ការវិភាគការប្រកួតផ្ទាល់",
+			"credit": "ការវិភាគការប្រកួតផ្ទាល់"
+		},
+		"transfers": {
+			"title": "Rotascore: ព័ត៌មាន និងទិន្នន័យផ្ទេរកីឡាករ",
+			"credit": "ព័ត៌មាន និងទិន្នន័យផ្ទេរកីឡាករ"
+		},
+		"card": {
+			"title": "Rotascore: ពិន្ទុផ្ទាល់ និងស្ថិតិបាល់ទាត់",
+			"credit": "ពិន្ទុផ្ទាល់ និងស្ថិតិបាល់ទាត់"
+		}
+	},
+	"kn": {
+		"standings": {
+			"title": "Rotascore ಲೀಗ್ ಅಂಕಪಟ್ಟಿ",
+			"credit": "ಲೀಗ್ ಅಂಕಪಟ್ಟಿ"
+		},
+		"scorers": {
+			"title": "Rotascore ಅಗ್ರ ಸ್ಕೋರರ್‌ಗಳು",
+			"credit": "ಅಗ್ರ ಸ್ಕೋರರ್‌ಗಳು"
+		},
+		"matches": {
+			"title": "Rotascore ಇಂದಿನ ಪಂದ್ಯಗಳು",
+			"credit": "ಲೈವ್ ಸ್ಕೋರ್"
+		},
+		"match": {
+			"title": "Rotascore ಪಂದ್ಯ",
+			"credit": "ಲೈವ್ ಸ್ಕೋರ್"
+		},
+		"team": {
+			"title": "Rotascore ತಂಡದ ಪಂದ್ಯಗಳು",
+			"credit": "ತಂಡದ ಪಂದ್ಯಗಳು"
+		},
+		"players": {
+			"title": "Rotascore: ಆಟಗಾರರ ಅಂಕಿಅಂಶಗಳು",
+			"credit": "ಆಟಗಾರರ ಅಂಕಿಅಂಶಗಳು"
+		},
+		"compare": {
+			"title": "Rotascore: ಆಟಗಾರರ ಹೋಲಿಕೆ",
+			"credit": "ಆಟಗಾರರ ಹೋಲಿಕೆ"
+		},
+		"analysis": {
+			"title": "Rotascore: ಲೈವ್ ಪಂದ್ಯ ವಿಶ್ಲೇಷಣೆ",
+			"credit": "ಲೈವ್ ಪಂದ್ಯ ವಿಶ್ಲೇಷಣೆ"
+		},
+		"transfers": {
+			"title": "Rotascore: ವರ್ಗಾವಣೆ ಸುದ್ದಿ ಮತ್ತು ಡೇಟಾ",
+			"credit": "ವರ್ಗಾವಣೆ ಸುದ್ದಿ ಮತ್ತು ಡೇಟಾ"
+		},
+		"card": {
+			"title": "Rotascore: ಲೈವ್ ಸ್ಕೋರ್ ಮತ್ತು ಫುಟ್‌ಬಾಲ್ ಅಂಕಿಅಂಶಗಳು",
+			"credit": "ಲೈವ್ ಸ್ಕೋರ್ ಮತ್ತು ಫುಟ್‌ಬಾಲ್ ಅಂಕಿಅಂಶಗಳು"
+		}
+	},
+	"ko": {
+		"standings": {
+			"title": "Rotascore 리그 순위",
+			"credit": "리그 순위"
+		},
+		"scorers": {
+			"title": "Rotascore 득점 순위",
+			"credit": "득점 순위"
+		},
+		"matches": {
+			"title": "Rotascore 오늘의 경기",
+			"credit": "라이브 스코어"
+		},
+		"match": {
+			"title": "Rotascore 경기",
+			"credit": "라이브 스코어"
+		},
+		"team": {
+			"title": "Rotascore 팀 경기",
+			"credit": "팀 경기"
+		},
+		"players": {
+			"title": "Rotascore: 선수 통계",
+			"credit": "선수 통계"
+		},
+		"compare": {
+			"title": "Rotascore: 선수 비교",
+			"credit": "선수 비교"
+		},
+		"analysis": {
+			"title": "Rotascore: 실시간 경기 분석",
+			"credit": "실시간 경기 분석"
+		},
+		"transfers": {
+			"title": "Rotascore: 이적 뉴스와 데이터",
+			"credit": "이적 뉴스와 데이터"
+		},
+		"card": {
+			"title": "Rotascore: 실시간 스코어와 축구 통계",
+			"credit": "실시간 스코어와 축구 통계"
+		}
+	},
+	"lo": {
+		"standings": {
+			"title": "ຕາຕະລາງຄະແນນລີກ Rotascore",
+			"credit": "ຕາຕະລາງຄະແນນລີກ"
+		},
+		"scorers": {
+			"title": "Rotascore ຜູ້ຍິງປະຕູສູງສຸດ",
+			"credit": "ຜູ້ຍິງປະຕູສູງສຸດ"
+		},
+		"matches": {
+			"title": "ການແຂ່ງຂັນມື້ນີ້ Rotascore",
+			"credit": "ຜົນບານສົດ"
+		},
+		"match": {
+			"title": "Rotascore ການແຂ່ງຂັນ",
+			"credit": "ຜົນບານສົດ"
+		},
+		"team": {
+			"title": "ການແຂ່ງຂັນຂອງທີມ Rotascore",
+			"credit": "ການແຂ່ງຂັນຂອງທີມ"
+		},
+		"players": {
+			"title": "Rotascore: ສະຖິຕິນັກເຕະ",
+			"credit": "ສະຖິຕິນັກເຕະ"
+		},
+		"compare": {
+			"title": "Rotascore: ການປຽບທຽບນັກເຕະ",
+			"credit": "ການປຽບທຽບນັກເຕະ"
+		},
+		"analysis": {
+			"title": "Rotascore: ການວິເຄາະການແຂ່ງຂັນສົດ",
+			"credit": "ການວິເຄາະການແຂ່ງຂັນສົດ"
+		},
+		"transfers": {
+			"title": "Rotascore: ຂ່າວ ແລະ ຂໍ້ມູນການຍ້າຍທີມ",
+			"credit": "ຂ່າວ ແລະ ຂໍ້ມູນການຍ້າຍທີມ"
+		},
+		"card": {
+			"title": "Rotascore: ຜົນບານສົດ ແລະ ສະຖິຕິບານເຕະ",
+			"credit": "ຜົນບານສົດ ແລະ ສະຖິຕິບານເຕະ"
+		}
+	},
+	"ms": {
+		"standings": {
+			"title": "Kedudukan liga Rotascore",
+			"credit": "Kedudukan liga"
+		},
+		"scorers": {
+			"title": "Rotascore Penjaring terbanyak",
+			"credit": "Penjaring terbanyak"
+		},
+		"matches": {
+			"title": "Perlawanan hari ini Rotascore",
+			"credit": "Skor langsung"
+		},
+		"match": {
+			"title": "Rotascore perlawanan",
+			"credit": "Skor langsung"
+		},
+		"team": {
+			"title": "Perlawanan pasukan Rotascore",
+			"credit": "Perlawanan pasukan"
+		},
+		"players": {
+			"title": "Rotascore: Statistik pemain",
+			"credit": "Statistik pemain"
+		},
+		"compare": {
+			"title": "Rotascore: Perbandingan pemain",
+			"credit": "Perbandingan pemain"
+		},
+		"analysis": {
+			"title": "Rotascore: Analisis perlawanan langsung",
+			"credit": "Analisis perlawanan langsung"
+		},
+		"transfers": {
+			"title": "Rotascore: Berita dan data perpindahan",
+			"credit": "Berita dan data perpindahan"
+		},
+		"card": {
+			"title": "Rotascore: Skor langsung dan statistik bola sepak",
+			"credit": "Skor langsung dan statistik bola sepak"
+		}
+	},
+	"my": {
+		"standings": {
+			"title": "Rotascore လိဂ် အဆင့်ဇယား",
+			"credit": "လိဂ် အဆင့်ဇယား"
+		},
+		"scorers": {
+			"title": "Rotascore ဂိုးသွင်းအများဆုံး",
+			"credit": "ဂိုးသွင်းအများဆုံး"
+		},
+		"matches": {
+			"title": "Rotascore ယနေ့ပွဲစဉ်များ",
+			"credit": "တိုက်ရိုက် ရလဒ်"
+		},
+		"match": {
+			"title": "Rotascore ပွဲစဉ်",
+			"credit": "တိုက်ရိုက် ရလဒ်"
+		},
+		"team": {
+			"title": "Rotascore အသင်းပွဲစဉ်များ",
+			"credit": "အသင်းပွဲစဉ်များ"
+		},
+		"players": {
+			"title": "Rotascore: ကစားသမားစာရင်းအင်းများ",
+			"credit": "ကစားသမားစာရင်းအင်းများ"
+		},
+		"compare": {
+			"title": "Rotascore: ကစားသမားနှိုင်းယှဉ်ချက်",
+			"credit": "ကစားသမားနှိုင်းယှဉ်ချက်"
+		},
+		"analysis": {
+			"title": "Rotascore: တိုက်ရိုက်ပွဲစဉ်သုံးသပ်ချက်",
+			"credit": "တိုက်ရိုက်ပွဲစဉ်သုံးသပ်ချက်"
+		},
+		"transfers": {
+			"title": "Rotascore: အပြောင်းအရွှေ့သတင်းနှင့် ဒေတာ",
+			"credit": "အပြောင်းအရွှေ့သတင်းနှင့် ဒေတာ"
+		},
+		"card": {
+			"title": "Rotascore: တိုက်ရိုက်ရလဒ်များနှင့် ဘောလုံးစာရင်းအင်းများ",
+			"credit": "တိုက်ရိုက်ရလဒ်များနှင့် ဘောလုံးစာရင်းအင်းများ"
+		}
+	},
+	"nb": {
+		"standings": {
+			"title": "Rotascore ligatabell",
+			"credit": "Ligatabell"
+		},
+		"scorers": {
+			"title": "Rotascore Toppscorere",
+			"credit": "Toppscorere"
+		},
+		"matches": {
+			"title": "Rotascore dagens kamper",
+			"credit": "Livescore"
+		},
+		"match": {
+			"title": "Rotascore kamp",
+			"credit": "Livescore"
+		},
+		"team": {
+			"title": "Rotascore lagets kamper",
+			"credit": "Lagets kamper"
+		},
+		"players": {
+			"title": "Rotascore: Spillerstatistikk",
+			"credit": "Spillerstatistikk"
+		},
+		"compare": {
+			"title": "Rotascore: Spillersammenligning",
+			"credit": "Spillersammenligning"
+		},
+		"analysis": {
+			"title": "Rotascore: Kampanalyse direkte",
+			"credit": "Kampanalyse direkte"
+		},
+		"transfers": {
+			"title": "Rotascore: Overgangsnyheter og -data",
+			"credit": "Overgangsnyheter og -data"
+		},
+		"card": {
+			"title": "Rotascore: Livescore og fotballstatistikk",
+			"credit": "Livescore og fotballstatistikk"
+		}
+	},
+	"nl": {
+		"standings": {
+			"title": "Rotascore competitiestand",
+			"credit": "Competitiestand"
+		},
+		"scorers": {
+			"title": "Rotascore Topscorers",
+			"credit": "Topscorers"
+		},
+		"matches": {
+			"title": "Rotascore wedstrijden van vandaag",
+			"credit": "Livescores"
+		},
+		"match": {
+			"title": "Rotascore wedstrijd",
+			"credit": "Livescores"
+		},
+		"team": {
+			"title": "Rotascore wedstrijden van het team",
+			"credit": "Wedstrijden van het team"
+		},
+		"players": {
+			"title": "Rotascore: Spelersstatistieken",
+			"credit": "Spelersstatistieken"
+		},
+		"compare": {
+			"title": "Rotascore: Spelersvergelijking",
+			"credit": "Spelersvergelijking"
+		},
+		"analysis": {
+			"title": "Rotascore: Live wedstrijdanalyse",
+			"credit": "Live wedstrijdanalyse"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfernieuws en -gegevens",
+			"credit": "Transfernieuws en -gegevens"
+		},
+		"card": {
+			"title": "Rotascore: Live voetbaluitslagen en statistieken",
+			"credit": "Live voetbaluitslagen en statistieken"
+		}
+	},
+	"pl": {
+		"standings": {
+			"title": "Tabela ligowa Rotascore",
+			"credit": "Tabela ligowa"
+		},
+		"scorers": {
+			"title": "Rotascore Klasyfikacja strzelców",
+			"credit": "Klasyfikacja strzelców"
+		},
+		"matches": {
+			"title": "Dzisiejsze mecze Rotascore",
+			"credit": "Wyniki na żywo"
+		},
+		"match": {
+			"title": "Rotascore mecz",
+			"credit": "Wyniki na żywo"
+		},
+		"team": {
+			"title": "Mecze drużyny Rotascore",
+			"credit": "Mecze drużyny"
+		},
+		"players": {
+			"title": "Rotascore: Statystyki piłkarzy",
+			"credit": "Statystyki piłkarzy"
+		},
+		"compare": {
+			"title": "Rotascore: Porównanie piłkarzy",
+			"credit": "Porównanie piłkarzy"
+		},
+		"analysis": {
+			"title": "Rotascore: Analiza meczu na żywo",
+			"credit": "Analiza meczu na żywo"
+		},
+		"transfers": {
+			"title": "Rotascore: Wiadomości i dane transferowe",
+			"credit": "Wiadomości i dane transferowe"
+		},
+		"card": {
+			"title": "Rotascore: Wyniki na żywo i statystyki piłkarskie",
+			"credit": "Wyniki na żywo i statystyki piłkarskie"
+		}
+	},
+	"pt": {
+		"standings": {
+			"title": "Classificação do campeonato no Rotascore",
+			"credit": "Classificação do campeonato"
+		},
+		"scorers": {
+			"title": "Rotascore Artilharia",
+			"credit": "Artilharia"
+		},
+		"matches": {
+			"title": "Jogos de hoje no Rotascore",
+			"credit": "Placar ao vivo"
+		},
+		"match": {
+			"title": "Rotascore partida",
+			"credit": "Placar ao vivo"
+		},
+		"team": {
+			"title": "Jogos do time no Rotascore",
+			"credit": "Jogos do time"
+		},
+		"players": {
+			"title": "Rotascore: Estatísticas de jogadores",
+			"credit": "Estatísticas de jogadores"
+		},
+		"compare": {
+			"title": "Rotascore: Comparação de jogadores",
+			"credit": "Comparação de jogadores"
+		},
+		"analysis": {
+			"title": "Rotascore: Análise da partida ao vivo",
+			"credit": "Análise da partida ao vivo"
+		},
+		"transfers": {
+			"title": "Rotascore: Notícias e dados de transferências",
+			"credit": "Notícias e dados de transferências"
+		},
+		"card": {
+			"title": "Rotascore: Placares ao vivo e estatísticas",
+			"credit": "Placares ao vivo e estatísticas"
+		}
+	},
+	"pt-PT": {
+		"standings": {
+			"title": "Classificação da liga no Rotascore",
+			"credit": "Classificação da liga"
+		},
+		"scorers": {
+			"title": "Rotascore Melhores marcadores",
+			"credit": "Melhores marcadores"
+		},
+		"matches": {
+			"title": "Jogos de hoje no Rotascore",
+			"credit": "Resultados em direto"
+		},
+		"match": {
+			"title": "Rotascore jogo",
+			"credit": "Resultados em direto"
+		},
+		"team": {
+			"title": "Jogos da equipa no Rotascore",
+			"credit": "Jogos da equipa"
+		},
+		"players": {
+			"title": "Rotascore: Estatísticas de jogadores",
+			"credit": "Estatísticas de jogadores"
+		},
+		"compare": {
+			"title": "Rotascore: Comparação de jogadores",
+			"credit": "Comparação de jogadores"
+		},
+		"analysis": {
+			"title": "Rotascore: Análise do jogo em direto",
+			"credit": "Análise do jogo em direto"
+		},
+		"transfers": {
+			"title": "Rotascore: Notícias e dados de transferências",
+			"credit": "Notícias e dados de transferências"
+		},
+		"card": {
+			"title": "Rotascore: Resultados em direto e estatísticas",
+			"credit": "Resultados em direto e estatísticas"
+		}
+	},
+	"ro": {
+		"standings": {
+			"title": "Clasamentul ligii Rotascore",
+			"credit": "Clasamentul ligii"
+		},
+		"scorers": {
+			"title": "Rotascore Golgheteri",
+			"credit": "Golgheteri"
+		},
+		"matches": {
+			"title": "Meciurile zilei Rotascore",
+			"credit": "Rezultate live"
+		},
+		"match": {
+			"title": "Rotascore meci",
+			"credit": "Rezultate live"
+		},
+		"team": {
+			"title": "Meciurile echipei Rotascore",
+			"credit": "Meciurile echipei"
+		},
+		"players": {
+			"title": "Rotascore: Statistici jucători",
+			"credit": "Statistici jucători"
+		},
+		"compare": {
+			"title": "Rotascore: Comparație între jucători",
+			"credit": "Comparație între jucători"
+		},
+		"analysis": {
+			"title": "Rotascore: Analiza meciului în direct",
+			"credit": "Analiza meciului în direct"
+		},
+		"transfers": {
+			"title": "Rotascore: Știri și date despre transferuri",
+			"credit": "Știri și date despre transferuri"
+		},
+		"card": {
+			"title": "Rotascore: Scoruri live și statistici de fotbal",
+			"credit": "Scoruri live și statistici de fotbal"
+		}
+	},
+	"ru": {
+		"standings": {
+			"title": "Турнирная таблица Rotascore",
+			"credit": "Турнирная таблица"
+		},
+		"scorers": {
+			"title": "Rotascore Бомбардиры",
+			"credit": "Бомбардиры"
+		},
+		"matches": {
+			"title": "Матчи дня Rotascore",
+			"credit": "Результаты онлайн"
+		},
+		"match": {
+			"title": "Rotascore матч",
+			"credit": "Результаты онлайн"
+		},
+		"team": {
+			"title": "Матчи команды Rotascore",
+			"credit": "Матчи команды"
+		},
+		"players": {
+			"title": "Rotascore: Статистика игроков",
+			"credit": "Статистика игроков"
+		},
+		"compare": {
+			"title": "Rotascore: Сравнение игроков",
+			"credit": "Сравнение игроков"
+		},
+		"analysis": {
+			"title": "Rotascore: Анализ матча онлайн",
+			"credit": "Анализ матча онлайн"
+		},
+		"transfers": {
+			"title": "Rotascore: Новости и данные о трансферах",
+			"credit": "Новости и данные о трансферах"
+		},
+		"card": {
+			"title": "Rotascore: Результаты онлайн и футбольная статистика",
+			"credit": "Результаты онлайн и футбольная статистика"
+		}
+	},
+	"sk": {
+		"standings": {
+			"title": "Tabuľka ligy Rotascore",
+			"credit": "Tabuľka ligy"
+		},
+		"scorers": {
+			"title": "Rotascore Tabuľka strelcov",
+			"credit": "Tabuľka strelcov"
+		},
+		"matches": {
+			"title": "Dnešné zápasy Rotascore",
+			"credit": "Výsledky naživo"
+		},
+		"match": {
+			"title": "Rotascore zápas",
+			"credit": "Výsledky naživo"
+		},
+		"team": {
+			"title": "Zápasy tímu Rotascore",
+			"credit": "Zápasy tímu"
+		},
+		"players": {
+			"title": "Rotascore: Štatistiky hráčov",
+			"credit": "Štatistiky hráčov"
+		},
+		"compare": {
+			"title": "Rotascore: Porovnanie hráčov",
+			"credit": "Porovnanie hráčov"
+		},
+		"analysis": {
+			"title": "Rotascore: Živá analýza zápasu",
+			"credit": "Živá analýza zápasu"
+		},
+		"transfers": {
+			"title": "Rotascore: Prestupové správy a dáta",
+			"credit": "Prestupové správy a dáta"
+		},
+		"card": {
+			"title": "Rotascore: Živé výsledky a futbalové štatistiky",
+			"credit": "Živé výsledky a futbalové štatistiky"
+		}
+	},
+	"sl": {
+		"standings": {
+			"title": "Lestvica lige Rotascore",
+			"credit": "Lestvica lige"
+		},
+		"scorers": {
+			"title": "Rotascore Lestvica strelcev",
+			"credit": "Lestvica strelcev"
+		},
+		"matches": {
+			"title": "Današnje tekme Rotascore",
+			"credit": "Rezultati v živo"
+		},
+		"match": {
+			"title": "Rotascore tekma",
+			"credit": "Rezultati v živo"
+		},
+		"team": {
+			"title": "Tekme ekipe Rotascore",
+			"credit": "Tekme ekipe"
+		},
+		"players": {
+			"title": "Rotascore: Statistika igralcev",
+			"credit": "Statistika igralcev"
+		},
+		"compare": {
+			"title": "Rotascore: Primerjava igralcev",
+			"credit": "Primerjava igralcev"
+		},
+		"analysis": {
+			"title": "Rotascore: Analiza tekme v živo",
+			"credit": "Analiza tekme v živo"
+		},
+		"transfers": {
+			"title": "Rotascore: Prestopne novice in podatki",
+			"credit": "Prestopne novice in podatki"
+		},
+		"card": {
+			"title": "Rotascore: Rezultati v živo in nogometna statistika",
+			"credit": "Rezultati v živo in nogometna statistika"
+		}
+	},
+	"sq": {
+		"standings": {
+			"title": "Tabela e ligës në Rotascore",
+			"credit": "Tabela e ligës"
+		},
+		"scorers": {
+			"title": "Rotascore Golashënuesit",
+			"credit": "Golashënuesit"
+		},
+		"matches": {
+			"title": "Ndeshjet e ditës në Rotascore",
+			"credit": "Rezultate live"
+		},
+		"match": {
+			"title": "Rotascore ndeshje",
+			"credit": "Rezultate live"
+		},
+		"team": {
+			"title": "Ndeshjet e skuadrës në Rotascore",
+			"credit": "Ndeshjet e skuadrës"
+		},
+		"players": {
+			"title": "Rotascore: Statistikat e lojtarëve",
+			"credit": "Statistikat e lojtarëve"
+		},
+		"compare": {
+			"title": "Rotascore: Krahasimi i lojtarëve",
+			"credit": "Krahasimi i lojtarëve"
+		},
+		"analysis": {
+			"title": "Rotascore: Analizë e ndeshjes live",
+			"credit": "Analizë e ndeshjes live"
+		},
+		"transfers": {
+			"title": "Rotascore: Lajme dhe të dhëna transferimesh",
+			"credit": "Lajme dhe të dhëna transferimesh"
+		},
+		"card": {
+			"title": "Rotascore: Rezultate live dhe statistika futbolli",
+			"credit": "Rezultate live dhe statistika futbolli"
+		}
+	},
+	"sr": {
+		"standings": {
+			"title": "Tabela lige Rotascore",
+			"credit": "Tabela lige"
+		},
+		"scorers": {
+			"title": "Rotascore Lista strelaca",
+			"credit": "Lista strelaca"
+		},
+		"matches": {
+			"title": "Današnje utakmice Rotascore",
+			"credit": "Rezultati uživo"
+		},
+		"match": {
+			"title": "Rotascore utakmica",
+			"credit": "Rezultati uživo"
+		},
+		"team": {
+			"title": "Utakmice tima Rotascore",
+			"credit": "Utakmice tima"
+		},
+		"players": {
+			"title": "Rotascore: Statistika igrača",
+			"credit": "Statistika igrača"
+		},
+		"compare": {
+			"title": "Rotascore: Poređenje igrača",
+			"credit": "Poređenje igrača"
+		},
+		"analysis": {
+			"title": "Rotascore: Analiza utakmice uživo",
+			"credit": "Analiza utakmice uživo"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfer vesti i podaci",
+			"credit": "Transfer vesti i podaci"
+		},
+		"card": {
+			"title": "Rotascore: Rezultati uživo i fudbalska statistika",
+			"credit": "Rezultati uživo i fudbalska statistika"
+		}
+	},
+	"sv": {
+		"standings": {
+			"title": "Rotascore tabell",
+			"credit": "Serietabell"
+		},
+		"scorers": {
+			"title": "Rotascore Skytteliga",
+			"credit": "Skytteliga"
+		},
+		"matches": {
+			"title": "Rotascore dagens matcher",
+			"credit": "Livescore"
+		},
+		"match": {
+			"title": "Rotascore match",
+			"credit": "Livescore"
+		},
+		"team": {
+			"title": "Rotascore lagets matcher",
+			"credit": "Lagets matcher"
+		},
+		"players": {
+			"title": "Rotascore: Spelarstatistik",
+			"credit": "Spelarstatistik"
+		},
+		"compare": {
+			"title": "Rotascore: Spelarjämförelse",
+			"credit": "Spelarjämförelse"
+		},
+		"analysis": {
+			"title": "Rotascore: Matchanalys live",
+			"credit": "Matchanalys live"
+		},
+		"transfers": {
+			"title": "Rotascore: Övergångsnyheter och data",
+			"credit": "Övergångsnyheter och data"
+		},
+		"card": {
+			"title": "Rotascore: Liveresultat och fotbollsstatistik",
+			"credit": "Liveresultat och fotbollsstatistik"
+		}
+	},
+	"sw": {
+		"standings": {
+			"title": "Msimamo wa ligi wa Rotascore",
+			"credit": "Msimamo wa ligi"
+		},
+		"scorers": {
+			"title": "Rotascore Wafungaji bora",
+			"credit": "Wafungaji bora"
+		},
+		"matches": {
+			"title": "Mechi za leo za Rotascore",
+			"credit": "Matokeo mubashara"
+		},
+		"match": {
+			"title": "Rotascore mechi",
+			"credit": "Matokeo mubashara"
+		},
+		"team": {
+			"title": "Mechi za timu za Rotascore",
+			"credit": "Mechi za timu"
+		},
+		"players": {
+			"title": "Rotascore: Takwimu za wachezaji",
+			"credit": "Takwimu za wachezaji"
+		},
+		"compare": {
+			"title": "Rotascore: Ulinganisho wa wachezaji",
+			"credit": "Ulinganisho wa wachezaji"
+		},
+		"analysis": {
+			"title": "Rotascore: Uchambuzi wa mechi moja kwa moja",
+			"credit": "Uchambuzi wa mechi moja kwa moja"
+		},
+		"transfers": {
+			"title": "Rotascore: Habari na data za uhamisho",
+			"credit": "Habari na data za uhamisho"
+		},
+		"card": {
+			"title": "Rotascore: Matokeo ya moja kwa moja na takwimu za soka",
+			"credit": "Matokeo ya moja kwa moja na takwimu za soka"
+		}
+	},
+	"ta": {
+		"standings": {
+			"title": "Rotascore லீக் புள்ளிப் பட்டியல்",
+			"credit": "லீக் புள்ளிப் பட்டியல்"
+		},
+		"scorers": {
+			"title": "Rotascore அதிக கோல் அடித்தவர்கள்",
+			"credit": "அதிக கோல் அடித்தவர்கள்"
+		},
+		"matches": {
+			"title": "Rotascore இன்றைய ஆட்டங்கள்",
+			"credit": "நேரலை ஸ்கோர்"
+		},
+		"match": {
+			"title": "Rotascore போட்டி",
+			"credit": "நேரலை ஸ்கோர்"
+		},
+		"team": {
+			"title": "Rotascore அணியின் ஆட்டங்கள்",
+			"credit": "அணியின் ஆட்டங்கள்"
+		},
+		"players": {
+			"title": "Rotascore: வீரர் புள்ளிவிவரங்கள்",
+			"credit": "வீரர் புள்ளிவிவரங்கள்"
+		},
+		"compare": {
+			"title": "Rotascore: வீரர் ஒப்பீடு",
+			"credit": "வீரர் ஒப்பீடு"
+		},
+		"analysis": {
+			"title": "Rotascore: நேரலை போட்டி பகுப்பாய்வு",
+			"credit": "நேரலை போட்டி பகுப்பாய்வு"
+		},
+		"transfers": {
+			"title": "Rotascore: இடமாற்றச் செய்திகள் மற்றும் தரவு",
+			"credit": "இடமாற்றச் செய்திகள் மற்றும் தரவு"
+		},
+		"card": {
+			"title": "Rotascore: நேரலை ஸ்கோர்கள் மற்றும் கால்பந்து புள்ளிவிவரங்கள்",
+			"credit": "நேரலை ஸ்கோர்கள் மற்றும் கால்பந்து புள்ளிவிவரங்கள்"
+		}
+	},
+	"te": {
+		"standings": {
+			"title": "Rotascore లీగ్ పాయింట్ల పట్టిక",
+			"credit": "లీగ్ పాయింట్ల పట్టిక"
+		},
+		"scorers": {
+			"title": "Rotascore టాప్ స్కోరర్లు",
+			"credit": "టాప్ స్కోరర్లు"
+		},
+		"matches": {
+			"title": "Rotascore ఈ రోజు మ్యాచ్‌లు",
+			"credit": "లైవ్ స్కోర్"
+		},
+		"match": {
+			"title": "Rotascore మ్యాచ్",
+			"credit": "లైవ్ స్కోర్"
+		},
+		"team": {
+			"title": "Rotascore జట్టు మ్యాచ్‌లు",
+			"credit": "జట్టు మ్యాచ్‌లు"
+		},
+		"players": {
+			"title": "Rotascore: ఆటగాళ్ల గణాంకాలు",
+			"credit": "ఆటగాళ్ల గణాంకాలు"
+		},
+		"compare": {
+			"title": "Rotascore: ఆటగాళ్ల పోలిక",
+			"credit": "ఆటగాళ్ల పోలిక"
+		},
+		"analysis": {
+			"title": "Rotascore: లైవ్ మ్యాచ్ విశ్లేషణ",
+			"credit": "లైవ్ మ్యాచ్ విశ్లేషణ"
+		},
+		"transfers": {
+			"title": "Rotascore: బదిలీ వార్తలు మరియు డేటా",
+			"credit": "బదిలీ వార్తలు మరియు డేటా"
+		},
+		"card": {
+			"title": "Rotascore: లైవ్ స్కోర్లు మరియు ఫుట్‌బాల్ గణాంకాలు",
+			"credit": "లైవ్ స్కోర్లు మరియు ఫుట్‌బాల్ గణాంకాలు"
+		}
+	},
+	"th": {
+		"standings": {
+			"title": "ตารางคะแนนลีก Rotascore",
+			"credit": "ตารางคะแนนลีก"
+		},
+		"scorers": {
+			"title": "Rotascore ดาวซัลโว",
+			"credit": "ดาวซัลโว"
+		},
+		"matches": {
+			"title": "แมตช์วันนี้ Rotascore",
+			"credit": "ผลบอลสด"
+		},
+		"match": {
+			"title": "Rotascore แมตช์",
+			"credit": "ผลบอลสด"
+		},
+		"team": {
+			"title": "แมตช์ของทีม Rotascore",
+			"credit": "แมตช์ของทีม"
+		},
+		"players": {
+			"title": "Rotascore: สถิตินักเตะ",
+			"credit": "สถิตินักเตะ"
+		},
+		"compare": {
+			"title": "Rotascore: เปรียบเทียบนักเตะ",
+			"credit": "เปรียบเทียบนักเตะ"
+		},
+		"analysis": {
+			"title": "Rotascore: วิเคราะห์การแข่งขันสด",
+			"credit": "วิเคราะห์การแข่งขันสด"
+		},
+		"transfers": {
+			"title": "Rotascore: ข่าวและข้อมูลการย้ายทีม",
+			"credit": "ข่าวและข้อมูลการย้ายทีม"
+		},
+		"card": {
+			"title": "Rotascore: ผลบอลสดและสถิติฟุตบอล",
+			"credit": "ผลบอลสดและสถิติฟุตบอล"
+		}
+	},
+	"tr": {
+		"standings": {
+			"title": "Rotascore lig puan durumu",
+			"credit": "Lig puan durumu"
+		},
+		"scorers": {
+			"title": "Rotascore lig gol krallığı",
+			"credit": "Gol krallığı"
+		},
+		"matches": {
+			"title": "Rotascore günün maçları",
+			"credit": "Canlı skor"
+		},
+		"match": {
+			"title": "Rotascore maç",
+			"credit": "Canlı skor"
+		},
+		"team": {
+			"title": "Rotascore takım maçları",
+			"credit": "Takım maçları"
+		},
+		"players": {
+			"title": "Rotascore: Oyuncu istatistikleri",
+			"credit": "Oyuncu istatistikleri"
+		},
+		"compare": {
+			"title": "Rotascore: Oyuncu karşılaştırması",
+			"credit": "Oyuncu karşılaştırması"
+		},
+		"analysis": {
+			"title": "Rotascore: Canlı maç analizi",
+			"credit": "Canlı maç analizi"
+		},
+		"transfers": {
+			"title": "Rotascore: Transfer haberleri ve verileri",
+			"credit": "Transfer haberleri ve verileri"
+		},
+		"card": {
+			"title": "Rotascore: Canlı skor ve futbol istatistikleri",
+			"credit": "Canlı skor ve futbol istatistikleri"
+		}
+	},
+	"uk": {
+		"standings": {
+			"title": "Турнірна таблиця Rotascore",
+			"credit": "Турнірна таблиця"
+		},
+		"scorers": {
+			"title": "Rotascore Бомбардири",
+			"credit": "Бомбардири"
+		},
+		"matches": {
+			"title": "Матчі сьогодні Rotascore",
+			"credit": "Результати онлайн"
+		},
+		"match": {
+			"title": "Rotascore матч",
+			"credit": "Результати онлайн"
+		},
+		"team": {
+			"title": "Матчі команди Rotascore",
+			"credit": "Матчі команди"
+		},
+		"players": {
+			"title": "Rotascore: Статистика гравців",
+			"credit": "Статистика гравців"
+		},
+		"compare": {
+			"title": "Rotascore: Порівняння гравців",
+			"credit": "Порівняння гравців"
+		},
+		"analysis": {
+			"title": "Rotascore: Аналіз матчу наживо",
+			"credit": "Аналіз матчу наживо"
+		},
+		"transfers": {
+			"title": "Rotascore: Новини й дані про трансфери",
+			"credit": "Новини й дані про трансфери"
+		},
+		"card": {
+			"title": "Rotascore: Результати наживо та футбольна статистика",
+			"credit": "Результати наживо та футбольна статистика"
+		}
+	},
+	"ur": {
+		"standings": {
+			"title": "Rotascore لیگ پوائنٹس ٹیبل",
+			"credit": "لیگ پوائنٹس ٹیبل"
+		},
+		"scorers": {
+			"title": "Rotascore ٹاپ اسکوررز",
+			"credit": "ٹاپ اسکوررز"
+		},
+		"matches": {
+			"title": "Rotascore آج کے میچ",
+			"credit": "لائیو اسکور"
+		},
+		"match": {
+			"title": "Rotascore میچ",
+			"credit": "لائیو اسکور"
+		},
+		"team": {
+			"title": "Rotascore ٹیم کے میچ",
+			"credit": "ٹیم کے میچ"
+		},
+		"players": {
+			"title": "Rotascore: کھلاڑیوں کے اعداد و شمار",
+			"credit": "کھلاڑیوں کے اعداد و شمار"
+		},
+		"compare": {
+			"title": "Rotascore: کھلاڑیوں کا موازنہ",
+			"credit": "کھلاڑیوں کا موازنہ"
+		},
+		"analysis": {
+			"title": "Rotascore: لائیو میچ تجزیہ",
+			"credit": "لائیو میچ تجزیہ"
+		},
+		"transfers": {
+			"title": "Rotascore: ٹرانسفر کی خبریں اور ڈیٹا",
+			"credit": "ٹرانسفر کی خبریں اور ڈیٹا"
+		},
+		"card": {
+			"title": "Rotascore: لائیو اسکور اور فٹ بال کے اعداد و شمار",
+			"credit": "لائیو اسکور اور فٹ بال کے اعداد و شمار"
+		}
+	},
+	"vi": {
+		"standings": {
+			"title": "Bảng xếp hạng giải đấu Rotascore",
+			"credit": "Bảng xếp hạng giải đấu"
+		},
+		"scorers": {
+			"title": "Rotascore Vua phá lưới",
+			"credit": "Vua phá lưới"
+		},
+		"matches": {
+			"title": "Trận đấu hôm nay Rotascore",
+			"credit": "Tỷ số trực tuyến"
+		},
+		"match": {
+			"title": "Rotascore trận đấu",
+			"credit": "Tỷ số trực tuyến"
+		},
+		"team": {
+			"title": "Trận đấu của đội Rotascore",
+			"credit": "Trận đấu của đội"
+		},
+		"players": {
+			"title": "Rotascore: Thống kê cầu thủ",
+			"credit": "Thống kê cầu thủ"
+		},
+		"compare": {
+			"title": "Rotascore: So sánh cầu thủ",
+			"credit": "So sánh cầu thủ"
+		},
+		"analysis": {
+			"title": "Rotascore: Phân tích trận đấu trực tiếp",
+			"credit": "Phân tích trận đấu trực tiếp"
+		},
+		"transfers": {
+			"title": "Rotascore: Tin tức và dữ liệu chuyển nhượng",
+			"credit": "Tin tức và dữ liệu chuyển nhượng"
+		},
+		"card": {
+			"title": "Rotascore: Tỷ số trực tiếp và thống kê bóng đá",
+			"credit": "Tỷ số trực tiếp và thống kê bóng đá"
+		}
+	},
+	"zh": {
+		"standings": {
+			"title": "Rotascore 联赛积分榜",
+			"credit": "联赛积分榜"
+		},
+		"scorers": {
+			"title": "Rotascore 射手榜",
+			"credit": "射手榜"
+		},
+		"matches": {
+			"title": "Rotascore 今日赛事",
+			"credit": "比分直播"
+		},
+		"match": {
+			"title": "Rotascore 比赛",
+			"credit": "比分直播"
+		},
+		"team": {
+			"title": "Rotascore 球队赛事",
+			"credit": "球队赛事"
+		},
+		"players": {
+			"title": "Rotascore: 球员数据",
+			"credit": "球员数据"
+		},
+		"compare": {
+			"title": "Rotascore: 球员对比",
+			"credit": "球员对比"
+		},
+		"analysis": {
+			"title": "Rotascore: 比赛实时分析",
+			"credit": "比赛实时分析"
+		},
+		"transfers": {
+			"title": "Rotascore: 转会新闻与数据",
+			"credit": "转会新闻与数据"
+		},
+		"card": {
+			"title": "Rotascore: 实时比分与足球数据",
+			"credit": "实时比分与足球数据"
+		}
+	},
+	"zh-Hant": {
+		"standings": {
+			"title": "Rotascore 聯賽積分榜",
+			"credit": "聯賽積分榜"
+		},
+		"scorers": {
+			"title": "Rotascore 射手榜",
+			"credit": "射手榜"
+		},
+		"matches": {
+			"title": "Rotascore 今日賽事",
+			"credit": "即時比分"
+		},
+		"match": {
+			"title": "Rotascore 比賽",
+			"credit": "即時比分"
+		},
+		"team": {
+			"title": "Rotascore 球隊賽事",
+			"credit": "球隊賽事"
+		},
+		"players": {
+			"title": "Rotascore: 球員數據",
+			"credit": "球員數據"
+		},
+		"compare": {
+			"title": "Rotascore: 球員比較",
+			"credit": "球員比較"
+		},
+		"analysis": {
+			"title": "Rotascore: 比賽即時分析",
+			"credit": "比賽即時分析"
+		},
+		"transfers": {
+			"title": "Rotascore: 轉會新聞與數據",
+			"credit": "轉會新聞與數據"
+		},
+		"card": {
+			"title": "Rotascore: 即時比分與足球數據",
+			"credit": "即時比分與足球數據"
+		}
+	}
+}

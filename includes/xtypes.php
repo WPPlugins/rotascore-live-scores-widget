@@ -81,25 +81,6 @@ function rotascore_lsw_x_types() {
 }
 
 /**
- * Accessible title of a newer widget type.
- *
- * @param string $type Widget type.
- * @return string
- */
-function rotascore_lsw_x_title( $type ) {
-	switch ( $type ) {
-		case 'transfers':
-			return __( 'Rotascore football transfer centre', 'rotascore-live-scores-widget' );
-		case 'analysis':
-			return __( 'Rotascore live football match analysis', 'rotascore-live-scores-widget' );
-		case 'card':
-			return __( 'Rotascore football share card', 'rotascore-live-scores-widget' );
-		default:
-			return __( 'Rotascore football player statistics table', 'rotascore-live-scores-widget' );
-	}
-}
-
-/**
  * The match id of a bare id or a pasted Rotascore match link ('' otherwise).
  *
  * @param string $value Raw value.
@@ -199,12 +180,22 @@ function rotascore_lsw_render_x( $type, $atts ) {
 
 	wp_enqueue_script( 'rotascore-lsw-loader' );
 
-	$title      = rotascore_lsw_x_title( $type );
+	// A share card is described by what it shows.
+	$kind = $type;
+	if ( 'card' === $type && isset( $options['kind'] ) ) {
+		$kinds = array(
+			'compare' => 'compare',
+			'player'  => 'players',
+		);
+		$kind  = isset( $kinds[ $options['kind'] ] ) ? $kinds[ $options['kind'] ] : $type;
+	}
+	// The publisher's link type applies to the links in the host page too.
+	$rel        = isset( $options['rel'] ) ? $options['rel'] : '';
 	$attributes = array(
 		'class'       => 'rotascore-widget',
 		'data-type'   => $type,
 		'data-locale' => $lang,
-		'data-title'  => $title,
+		'data-title'  => rotascore_lsw_title( $kind, $lang ),
 		'data-height' => (string) $height,
 	);
 	foreach ( $options as $name => $value ) {
@@ -228,11 +219,10 @@ function rotascore_lsw_render_x( $type, $atts ) {
 	}
 
 	return sprintf(
-		'<div%1$s><noscript><a href="%2$s">%3$s</a></noscript></div>%4$s',
+		'<div%1$s><noscript>%2$s</noscript></div>%3$s',
 		$html,
-		esc_url( ROTASCORE_LSW_ORIGIN . '/' . $lang ),
-		esc_html( $title ),
-		rotascore_lsw_credit_html( $lang )
+		rotascore_lsw_source_line( $kind, $lang, $rel ),
+		rotascore_lsw_credit_html( $kind, $lang, $rel )
 	);
 }
 

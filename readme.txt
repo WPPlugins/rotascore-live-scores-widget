@@ -2,9 +2,9 @@
 Contributors: rotascore
 Tags: football, soccer, live scores, standings, fixtures
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,7 +129,7 @@ Search for "Rotascore" in the block inserter. The sidebar has every option of ev
 
 This plugin embeds content from rotascore.com, a third-party service run by the plugin's authors.
 
-**1. The widget (visitors).** Each widget is an iframe loaded from `https://www.rotascore.com/{language}/embed/...`. A small script bundled inside this plugin (`assets/loader.js`; no remote JavaScript is loaded) creates the iframe and reads your page's colors and text size so the widget matches it. It sets no cookies. When a visitor's browser loads a page containing a widget, it connects to rotascore.com and sends the usual request data (such as IP address and user agent) to that service. The widget shows a "Rotascore" link inside the frame; the plugin does not remove or hide it. If you tick "Show a small "Rotascore" link below widgets" on Settings > Rotascore Widgets (off by default), the plugin also prints a plain link to rotascore.com below each widget in your page; it loads nothing and sends no data.
+**1. The widget (visitors).** Each widget is an iframe loaded from `https://www.rotascore.com/{language}/embed/...`. A small script bundled inside this plugin (`assets/loader.js`; no remote JavaScript is loaded) creates the iframe and reads your page's colors and text size so the widget matches it. It sets no cookies. When a visitor's browser loads a page containing a widget, it connects to rotascore.com and sends the usual request data (such as IP address and user agent) to that service. The widget shows a "Rotascore" link inside the frame; the plugin does not remove or hide it. If you tick "Show a small "Rotascore" link below widgets" on Settings > Rotascore Widgets (off by default), the plugin also prints below each widget, in your page, a short line in the widget's language saying what it shows, followed by a plain "Rotascore" link to rotascore.com; it loads nothing and sends no data.
 
 **2. The league and team search (logged-in editors only).** When a logged-in user who can edit posts searches for a league or team in the block sidebar or on Settings > Rotascore Widgets, that editor's browser (not your server) sends the typed search text and the chosen language code to `https://www.rotascore.com/api/embed/search` (league and team search, and the popular leagues listed before you type) to list leagues and teams, to `https://www.rotascore.com/api/embed/x/search` to list players for a share card, and, for the player statistics table, the chosen language code to `https://www.rotascore.com/api/embed/x/players/options` to list the countries. No cookies are sent and nothing is stored; answers are only kept in memory while the page is open.
 
@@ -234,6 +234,12 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 
 == Changelog ==
 
+= 1.7.1 =
+* Fixed: the text around the widget now follows the widget's own language. The fallback link shown without JavaScript and the frame title were written in English on many sites, whatever the widget language.
+* Fixed: with the optional link turned on, 30 languages pointed at the English home page. Every language now points at its own.
+* The fallback and the optional link read "what the widget shows: Rotascore" (for example "Live-Ergebnisse: Rotascore"); the link text is the brand name only.
+* The `rel` you choose (nofollow, sponsored, ugc) now applies to these links in your page as well. The optional link is still off by default.
+
 = 1.7.0 =
 * New: player statistics table, `[rotascore type="players" ...]`: the players of a country in the leagues you choose (or players you pick by hand) with matches, minutes, goals, assists and average rating for the season. Selectable columns, sort order and row count; light, dark and automatic theme; right-to-left languages.
 * New: transfer centre, `[rotascore type="transfers" ...]`: the latest transfers by team, league, season and window, rumours kept separate.
@@ -266,6 +272,9 @@ Write to help@rotascore.com or use the support forum of this plugin on WordPress
 Earlier versions (1.0.0 to 1.3.0): see the [development log](https://plugins.trac.wordpress.org/log/rotascore-live-scores-widget/).
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+The text around each widget now follows the widget's language. Existing widgets and shortcodes are unchanged.
 
 = 1.7.0 =
 Adds the player statistics table, the transfer centre, the live match analysis and the share card widgets (shortcode types "players", "transfers", "analysis", "card"), also in the block. Existing widgets and shortcodes are unchanged.

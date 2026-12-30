@@ -321,51 +321,15 @@ msgstr ""
 msgid "Rotascore Widgets"
 msgstr ""
 
-#: includes/render.php:290
-msgid "Rotascore football fixtures and live scores widget"
-msgstr ""
-
-#: includes/render.php:294
-msgid "Rotascore football match widget"
-msgstr ""
-
-#: includes/xtypes.php:98
-msgid "Rotascore football player statistics table"
-msgstr ""
-
-#: includes/xtypes.php:96
-msgid "Rotascore football share card"
-msgstr ""
-
-#: includes/render.php:298
-msgid "Rotascore football standings widget"
-msgstr ""
-
-#: includes/render.php:296
-msgid "Rotascore football team widget"
-msgstr ""
-
-#: includes/render.php:292
-msgid "Rotascore football top scorers widget"
-msgstr ""
-
-#: includes/xtypes.php:92
-msgid "Rotascore football transfer centre"
-msgstr ""
-
-#: includes/xtypes.php:94
-msgid "Rotascore live football match analysis"
-msgstr ""
-
-#: includes/xtypes.php:176
+#: includes/xtypes.php:157
 msgid "Rotascore match analysis widget: please set a match (match), as its Rotascore link or id."
 msgstr ""
 
-#: includes/xtypes.php:178
+#: includes/xtypes.php:159
 msgid "Rotascore players widget: please set a nationality (nat), leagues or players. The builder on rotascore.com/widgets writes the shortcode for you."
 msgstr ""
 
-#: includes/xtypes.php:173
+#: includes/xtypes.php:154
 msgid "Rotascore share card: please set its kind (match, match-stats, player or compare) and entity; a player card also needs league and season, a comparison card also a second, different player (other)."
 msgstr ""
 
@@ -381,7 +345,7 @@ msgstr ""
 msgid "Rotascore widget: choose a league, team or match in the block settings."
 msgstr ""
 
-#: includes/render.php:346
+#: includes/render.php:363
 msgid "Rotascore widget: please choose a league, team or match in the widget settings."
 msgstr ""
 
